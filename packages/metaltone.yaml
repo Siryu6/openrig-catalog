@@ -10,4 +10,16 @@ source:
   url: https://github.com/brummer10/MetalTone/archive/cb631e6370e15b5887bb2dfd4a4874d67aaa969c.tar.gz
   sha256: b0eeeedc004837e4cb50190938c39f228488504fa5e982c8f26727fc73b72fed
 # Pinned by the PR the build opens (tools/pin_build.py)
-artifacts: {}
+artifacts:
+  aarch64:
+    url: https://github.com/Siryu6/openrig-catalog/releases/download/metaltone-0.1-1/metaltone-0.1-1-aarch64.tar.xz
+    sha256: ff85b1101163da7c4b83862fa329b0a7eb7af8d4efcfe711d4c8c87b07b035af
+    size: 585052
+    format: tar.xz
+    root: metaltone-0.1-1
+  x86_64:
+    url: https://github.com/Siryu6/openrig-catalog/releases/download/metaltone-0.1-1/metaltone-0.1-1-x86_64.tar.xz
+    sha256: b6ed30c10c9c9c1077a515d689d74377292a8289c9719bbb42733ebff8433d14
+    size: 583740
+    format: tar.xz
+    root: metaltone-0.1-1
