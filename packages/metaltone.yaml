@@ -1,0 +1,13 @@
+id: metaltone
+name: MetalTone
+version: "0.1-1"  # main at commit cb631e6370 (2023-11-29), after v0.1
+license: GPL-3.0-or-later
+homepage: https://github.com/brummer10/MetalTone
+# No Linux arm64 build upstream: built by OpenRig, published with its sources.
+# The commit carries the 96 kHz resampler fix that v0.1 lacks.
+origin: openrig-build
+source:
+  url: https://github.com/brummer10/MetalTone/archive/cb631e6370e15b5887bb2dfd4a4874d67aaa969c.tar.gz
+  sha256: b0eeeedc004837e4cb50190938c39f228488504fa5e982c8f26727fc73b72fed
+# Pinned by the PR the build opens (tools/pin_build.py)
+artifacts: {}

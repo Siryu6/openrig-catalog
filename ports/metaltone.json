@@ -1,0 +1,114 @@
+{
+  "uri": "https://github.com/brummer10/MetalTone",
+  "name": "MetalTone",
+  "version": "1.2",
+  "license": null,
+  "classes": [
+    "DistortionPlugin"
+  ],
+  "required_features": [
+    "http://lv2plug.in/ns/ext/urid#map"
+  ],
+  "audio": {
+    "inputs": 1,
+    "outputs": 1
+  },
+  "ports_hash": "af86b711b01ee2a427f3fa3db4cda8613b671a21cf0ebc0c9f3b1c5dad253c25",
+  "ports": [
+    {
+      "index": 0,
+      "symbol": "in0",
+      "name": "In0",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 1,
+      "symbol": "out0",
+      "name": "Out0",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 2,
+      "symbol": "Bypass",
+      "name": "bypass",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": null,
+      "properties": [
+        "toggled"
+      ],
+      "designation": "enabled"
+    },
+    {
+      "index": 3,
+      "symbol": "DIST",
+      "name": "dist",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null
+    },
+    {
+      "index": 4,
+      "symbol": "HIGH",
+      "name": "high",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "unit": null
+    },
+    {
+      "index": 5,
+      "symbol": "LEVEL",
+      "name": "level",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "unit": null
+    },
+    {
+      "index": 6,
+      "symbol": "LOW",
+      "name": "low",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "unit": null
+    },
+    {
+      "index": 7,
+      "symbol": "MIDFREQ",
+      "name": "midfreq",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "unit": null
+    },
+    {
+      "index": 8,
+      "symbol": "MIDDLE",
+      "name": "middle",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "unit": null
+    }
+  ]
+}
