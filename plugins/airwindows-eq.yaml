@@ -15,3 +15,9 @@ summary: Channel-strip EQ with three bands and low/high pass.
 description: >-
   Bass, mid and treble with movable bass and treble frequencies, plus a high-pass and
   a low-pass filter. A complete channel EQ in one block.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

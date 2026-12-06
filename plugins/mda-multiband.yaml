@@ -15,3 +15,10 @@ summary: Three-band compressor.
 description: >-
   Compresses low, mid and high bands separately. Squash everything, or push the mids
   while leaving the low end untouched.
+picture:
+  file: mda-multiband.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins/mod-mda-MultiBand.lv2/modgui/screenshot-mda-multiband.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later OR MIT
+  block_face: true

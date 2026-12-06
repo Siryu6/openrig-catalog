@@ -17,3 +17,9 @@ summary: Tape saturation and flutter, from subtle to smeared.
 description: >-
   Analog tape emulation: soft saturation, head bump and a touch of flutter. Put
   it last in the chain to glue everything together.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

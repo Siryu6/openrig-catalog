@@ -16,3 +16,9 @@ summary: Band-limited tape saturation with a tape speed control.
 description: >-
   A tape simulation with a narrower, mid-focused band. Lower tape speeds give a
   darker, more saturated, older sound.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

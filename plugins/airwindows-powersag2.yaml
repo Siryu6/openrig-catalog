@@ -16,3 +16,9 @@ summary: Power supply sag, like a starved amp.
 description: >-
   Simulates a circuit running out of power on loud notes: they sag and soften while
   quieter playing stays clear. It can also do the inverse effect.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

@@ -16,3 +16,10 @@ summary: Ring modulator with a sine oscillator and feedback.
 description: >-
   Multiplies the signal with a sine oscillator for metallic, bell-like tones. At low
   frequencies it turns into a deep tremolo.
+picture:
+  file: mda-ringmod.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins-fixed/mod-mda-RingMod.lv2/modgui/screenshot-mda-ringmod.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later OR MIT
+  block_face: true

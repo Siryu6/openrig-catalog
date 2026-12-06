@@ -16,3 +16,10 @@ summary: Auto-wah that opens with your pick attack.
 description: >-
   An envelope-controlled wah: drive sets how much your playing opens it, decay how
   fast it closes, range and frequency where it sweeps. Mix blends in the dry signal.
+picture:
+  file: fomp-autowah.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins-fixed/fomp.lv2/modgui/screenshot-auto-wah.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later
+  block_face: true

@@ -17,3 +17,9 @@ summary: Classic, opto and harmonic tremolo, synced to the tempo.
 description: 'A tremolo with three voicings: classic volume, the soft throb of
   an opto cell, and harmonic, where lows and highs swap. Depth, rate in hertz
   or note values synced to the tempo, and a shape from sine to square.'
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

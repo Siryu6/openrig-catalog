@@ -17,3 +17,10 @@ summary: Resonant ladder low-pass filter with selectable slope.
 description: >-
   A low-pass filter modelled on the classic transistor ladder, with resonance and a
   choice of 6 to 24 dB per octave. Dark, synth-like tones from a guitar.
+picture:
+  file: fomp-moogladder.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins-fixed/fomp.lv2/modgui/screenshot-moog-low-pass-filter-4.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later
+  block_face: true

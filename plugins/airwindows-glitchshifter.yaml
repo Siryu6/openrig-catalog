@@ -17,3 +17,9 @@ summary: Gnarly, raw-sounding pitch shifter with a dose of insanity.
 description: >-
   A rough pitch shifter for wild effects rather than clean harmonies. Note sets the
   interval, tighten and trim shape the glitches, feedback stacks the shifts.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

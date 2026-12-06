@@ -16,3 +16,10 @@ summary: Lush chorus with two LFOs.
 description: >-
   A chorus moved by two LFOs of their own speed and depth, for a richer, less regular
   movement than a single-LFO chorus. Upsampled delay lines keep it clean.
+picture:
+  file: fomp-chorus.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins-fixed/fomp.lv2/modgui/screenshot-cs-chorus-2.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later
+  block_face: true

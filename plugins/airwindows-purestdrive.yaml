@@ -16,3 +16,9 @@ summary: One-knob saturation, subtle and musical.
 description: >-
   A saturation that reacts to the signal so it never gets harsh. One drive control for
   warmth and glue, from barely there to smooth and dense.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

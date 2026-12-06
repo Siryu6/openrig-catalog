@@ -17,3 +17,10 @@ summary: Adds a sub-octave or bass under your signal.
 description: >-
   Generates low-frequency content from the input: distorted bass, an octave-down
   divider or a triggered low tone. Works best on single notes.
+picture:
+  file: mda-subsynth.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins-fixed/mod-mda-SubSynth.lv2/modgui/screenshot-mda-subsynth.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later OR MIT
+  block_face: true

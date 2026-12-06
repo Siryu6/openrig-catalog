@@ -18,3 +18,9 @@ description: A modulated plate reverb with a smooth, dense tail. The decay is
   set in seconds, scaled below and above two crossovers. Pre-delay, a low cut
   and a high cut shape the reverb only. Freeze holds the tail, and the tail rings
   out on bypass.
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

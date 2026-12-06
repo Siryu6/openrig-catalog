@@ -17,3 +17,10 @@ summary: Mid-hump overdrive that tightens the low end.
 description: >-
   A circuit simulation of the classic green overdrive: a mid boost that pushes an
   amp into breakup without muddying the bass. Drive, tone and level, like the pedal.
+picture:
+  file: gx-tubescreamer.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins-fixed/gxts9.lv2/modgui/screenshot-gxtubescreamer.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later
+  block_face: true

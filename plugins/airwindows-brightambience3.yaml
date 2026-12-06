@@ -16,3 +16,9 @@ summary: Bright ambience made of many short echoes.
 description: >-
   A cloud of short delays that adds air and space without a reverb wash. Start, length
   and feedback set its size and density.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

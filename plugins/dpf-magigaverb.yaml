@@ -17,3 +17,9 @@ summary: Huge, lush reverb from rooms to endless halls.
 description: >-
   The Gigaverb design with room size, reverb time, damping, early reflections and tail
   levels. Goes from a big room to a near-infinite wash.
+picture:
+  file: distrho-logo.png
+  source: >-
+    https://github.com/DISTRHO/Cardinal/blob/3413e17fec744841f920f2afdf99d2e9814d2da1/src/MOD/Cardinal.lv2/modgui/distrho.svg
+  credit: DISTRHO (Filipe Coelho)
+  license: GPL-3.0-or-later

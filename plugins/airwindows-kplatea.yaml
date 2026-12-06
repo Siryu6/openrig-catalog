@@ -17,3 +17,9 @@ summary: Plate reverb in the style of the classic studio plates.
 description: >-
   A dense, bright plate reverb modelled after the large studio plates of the sixties.
   Input pad, damping, low cut, predelay and wetness.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

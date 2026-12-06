@@ -16,3 +16,9 @@ summary: Brings out clarity by adding distortion.
 description: >-
   Distortion used to make a part cut through rather than to make it dirty. Several
   modes, from subtle density to aggressive bite, with dry/wet.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

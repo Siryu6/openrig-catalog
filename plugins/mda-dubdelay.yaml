@@ -17,3 +17,10 @@ summary: Dub delay with modulation and runaway feedback.
 description: >-
   A delay made for dub: high feedback that can self-oscillate, a tone control in the
   loop and an LFO to wobble the time.
+picture:
+  file: mda-dubdelay.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins-fixed/mod-mda-DubDelay.lv2/modgui/screenshot-mda-dubdelay.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later OR MIT
+  block_face: true

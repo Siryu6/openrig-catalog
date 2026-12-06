@@ -16,3 +16,10 @@ summary: Phaser with 1 to 30 stages, LFO and feedback.
 description: >-
   A chain of up to thirty all-pass stages swept by an LFO with several waveforms. Few
   stages for a gentle swirl, many with feedback for deep, vocal sweeps.
+picture:
+  file: fomp-phaser.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins-fixed/fomp.lv2/modgui/screenshot-cs-phaser-1-with-lfo.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later
+  block_face: true

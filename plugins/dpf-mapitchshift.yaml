@@ -16,3 +16,9 @@ summary: Simple pitch shifter with ratio and window.
 description: >-
   Shifts the pitch by a ratio, up or down. Window and crossfade trade smoothness for
   latency; blur adds a diffuse, shimmering edge.
+picture:
+  file: distrho-logo.png
+  source: >-
+    https://github.com/DISTRHO/Cardinal/blob/3413e17fec744841f920f2afdf99d2e9814d2da1/src/MOD/Cardinal.lv2/modgui/distrho.svg
+  credit: DISTRHO (Filipe Coelho)
+  license: GPL-3.0-or-later

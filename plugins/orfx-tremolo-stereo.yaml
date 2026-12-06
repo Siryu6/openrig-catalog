@@ -17,3 +17,9 @@ summary: Stereo tremolo and auto-pan, synced to the tempo.
 description: 'OR Tremolo in stereo: the same voicings, with a spread that moves
   the two sides apart until it becomes an auto-pan. Synced to the tempo in note
   values, or set in hertz.'
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

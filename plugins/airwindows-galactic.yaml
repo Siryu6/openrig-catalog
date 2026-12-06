@@ -17,3 +17,9 @@ summary: Huge ambient reverb made for pads and space sounds.
 description: >-
   An enormous, detuned reverb that turns notes into pads. Replace sets how much new
   sound enters the tail; bigness and detune shape the space.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

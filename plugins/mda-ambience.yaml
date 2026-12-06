@@ -16,3 +16,10 @@ summary: Small-space ambience, light on the CPU.
 description: >-
   A short, dense reverb that adds room and depth without a long tail. Size, high
   damping and mix; good to make a dry amp sound less boxy.
+picture:
+  file: mda-ambience.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins-fixed/mod-mda-Ambience.lv2/modgui/screenshot-mda-ambience.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later OR MIT
+  block_face: true

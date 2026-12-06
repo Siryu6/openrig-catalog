@@ -17,3 +17,9 @@ summary: Vibrato that also goes to chorus, flanger and FM noises.
 description: >-
   Pitch vibrato with a second LFO to modulate its speed. Blend in the dry signal for
   chorus or flanging, or invert it for odd FM sounds.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

@@ -17,3 +17,10 @@ summary: Natural studio reverb with separate low and mid decay times.
 description: >-
   A smooth, natural feedback-delay reverb with its own decay time for lows and mids,
   damping and two EQ bands on the tail. From rooms to large halls.
+picture:
+  file: fomp-reverb.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins-fixed/fomp.lv2/modgui/screenshot-reverb.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later
+  block_face: true

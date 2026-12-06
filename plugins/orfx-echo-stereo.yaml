@@ -18,3 +18,9 @@ summary: Stereo echo with ping-pong, digital, tape or analog, with trails.
 description: OR Echo with a line per channel, or ping-pong repeats that alternate
   between the sides. The same digital, tape and analog voicings, tempo sync, filters
   in the loop, ducking and trails on bypass.
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

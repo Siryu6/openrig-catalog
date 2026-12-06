@@ -17,3 +17,10 @@ summary: Resonant filter with envelope and LFO modulation.
 description: >-
   A resonant low-pass filter whose cutoff follows your playing, an LFO, or both. From
   auto-wah to synth-like sweeps.
+picture:
+  file: mda-rezfilter.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins/mod-mda-RezFilter.lv2/modgui/screenshot-mda-rezfilter.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later OR MIT
+  block_face: true

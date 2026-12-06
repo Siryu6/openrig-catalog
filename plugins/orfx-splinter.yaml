@@ -20,3 +20,9 @@ description: Hold the footswitch and it captures a slice of 1/4 to 1/32 on the
   repeat; or it slows the tape to a stop and spins it back up. Rhythmic chop patterns,
   a bit and sample-rate crush, and a chaos amount. Follows the host tempo and
   bar, or its own tempo. Zero latency.
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later
