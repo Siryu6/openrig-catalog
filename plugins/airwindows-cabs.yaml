@@ -18,3 +18,9 @@ description: >-
   A guitar cabinet model built without impulse responses, so it stays light on the
   CPU. Pick one of seven cabinet types, then set intensity, room loudness, cabinet
   size and how far off-axis the virtual microphone sits.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

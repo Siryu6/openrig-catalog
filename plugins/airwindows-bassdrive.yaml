@@ -17,3 +17,9 @@ summary: Bass amp-like drive with a four-band tone stack.
 description: >-
   A drive made for bass, with presence, high, mid and low controls before the drive
   stage. Also useful as a thick, dark guitar overdrive.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

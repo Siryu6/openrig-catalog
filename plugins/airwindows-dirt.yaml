@@ -16,3 +16,9 @@ summary: Soft-clip distortion with lowpass and highpass shaping.
 description: >-
   A soft-clipping drive that stays smooth as you push it. Gain, lowpass and highpass
   filters to shape the tone, output and dry/wet.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

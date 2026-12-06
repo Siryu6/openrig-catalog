@@ -16,3 +16,10 @@ summary: Compressor, limiter and gate in one.
 description: >-
   A compressor with threshold, ratio, attack and release, plus a limiter and a noise
   gate. One block for the whole dynamics of a chain.
+picture:
+  file: mda-dynamics.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins/mod-mda-Dynamics.lv2/modgui/screenshot-mda-dynamics.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later OR MIT
+  block_face: true

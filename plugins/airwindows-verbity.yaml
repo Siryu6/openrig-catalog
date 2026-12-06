@@ -16,3 +16,9 @@ summary: Natural, smooth reverb with four plain controls.
 description: >-
   A dense, natural-sounding reverb with bigness, longness, darkness and wetness. Easy
   to dial in, from small rooms to large halls.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

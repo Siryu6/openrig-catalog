@@ -16,3 +16,9 @@ summary: Wildly adjustable, colourful reverb with modulation.
 description: >-
   A flexible reverb with room size, damping, filter, a vibrato on the tail and a
   flavour control. Deep and strange spaces, from rooms to caverns.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

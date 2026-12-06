@@ -17,3 +17,10 @@ summary: Strange digital ambience and echo.
 description: >-
   A weird, grainy digital echo that smears into an ambience. Sustain and grain set the
   character; for experimental textures.
+picture:
+  file: airwindows-starchild.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins-fixed/Airwindows-StarChild.lv2/modgui/screenshot-starchild.png
+  credit: MOD Devices
+  license: MIT
+  block_face: true

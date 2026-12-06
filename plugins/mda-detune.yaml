@@ -17,3 +17,10 @@ summary: Stereo detune for a thick, chorus-like doubling.
 description: >-
   A simple pitch shifter that detunes the two sides in opposite directions, like the
   detune patch of a rack multi-effects. Thick, static chorus without wobble.
+picture:
+  file: mda-detune.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins-fixed/mod-mda-Detune.lv2/modgui/screenshot-mda-detune.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later OR MIT
+  block_face: true

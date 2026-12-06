@@ -16,3 +16,9 @@ summary: Very flexible amp sim with a taste for the bizarre.
 description: >-
   An amp model with a wide tone range, from usable rock sounds to strange, unusual
   textures. Gain, tone, output and dry/wet. Follow it with a cabinet block.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

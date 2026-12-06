@@ -16,3 +16,10 @@ summary: Rotating speaker with slow and fast speeds.
 description: >-
   Horn and drum rotor simulation with speed ramping between chorale and tremolo.
   Map the speed to a footswitch.
+picture:
+  file: mda-leslie.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins-fixed/mod-mda-Leslie.lv2/modgui/screenshot-mda-leslie.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later OR MIT
+  block_face: true

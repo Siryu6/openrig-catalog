@@ -17,3 +17,9 @@ summary: Analog-style low-pass and high-pass with a bit of drive.
 description: >-
   Gentle low-pass and high-pass filters that behave like real capacitors, with a non-
   linearity control for analog colour. Tame fizz or thin out the low end.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

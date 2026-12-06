@@ -16,3 +16,9 @@ summary: The angry distortion, simple, raw and loud.
 description: >-
   A straightforward distortion with an aggressive edge. Drive, a highpass to tighten
   the low end, output level and dry/wet.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

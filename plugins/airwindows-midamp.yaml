@@ -17,3 +17,9 @@ summary: Clean, loud amp sim with lots of headroom.
 description: >-
   A clean amp model meant to behave like a big, loud combo: full and open, breaking up
   only when pushed. Gain, tone, output and dry/wet. Follow it with a cabinet block.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

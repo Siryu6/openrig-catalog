@@ -17,3 +17,9 @@ summary: 'A noise gate for high gain: fast to open, no chatter on fading notes.'
 description: Threshold with hysteresis, hold, decay and a range from full gate
   to gentle expander. A gain reduction meter shows it working, and the signal
   passes untouched while the gate is open.
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

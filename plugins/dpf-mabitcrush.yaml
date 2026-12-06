@@ -15,3 +15,9 @@ summary: One-knob bit depth reducer.
 description: >-
   Lowers the resolution of the signal for crunchy, digital lo-fi tones. A single
   resolution control.
+picture:
+  file: distrho-logo.png
+  source: >-
+    https://github.com/DISTRHO/Cardinal/blob/3413e17fec744841f920f2afdf99d2e9814d2da1/src/MOD/Cardinal.lv2/modgui/distrho.svg
+  credit: DISTRHO (Filipe Coelho)
+  license: GPL-3.0-or-later

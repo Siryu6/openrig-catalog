@@ -17,3 +17,9 @@ summary: Infinite ambient space or titanic hall.
 description: >-
   A huge reverb that can sustain almost forever, for pads and ambient swells.
   Regeneration, derez, filter, early reflections, predelay and dry/wet.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

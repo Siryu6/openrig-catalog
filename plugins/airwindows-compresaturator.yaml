@@ -16,3 +16,9 @@ summary: Somewhere between a compressor and a soft clipper.
 description: >-
   Fades between compressing and soft clipping as you push it. Drive, clamp and expand
   set the feel; good for sustain with a bit of grit.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

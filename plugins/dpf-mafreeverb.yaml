@@ -16,3 +16,9 @@ summary: Classic Freeverb algorithm, light and simple.
 description: >-
   The well-known Freeverb design with two feedback controls, damping and spread. A
   light, all-purpose room reverb.
+picture:
+  file: distrho-logo.png
+  source: >-
+    https://github.com/DISTRHO/Cardinal/blob/3413e17fec744841f920f2afdf99d2e9814d2da1/src/MOD/Cardinal.lv2/modgui/distrho.svg
+  credit: DISTRHO (Filipe Coelho)
+  license: GPL-3.0-or-later

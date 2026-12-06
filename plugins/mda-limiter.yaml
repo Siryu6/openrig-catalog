@@ -15,3 +15,10 @@ summary: Simple limiter with a soft knee option.
 description: >-
   Keeps peaks under a threshold, with attack, release and a soft or hard knee. Put it
   at the end of the chain to protect your output.
+picture:
+  file: mda-limiter.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins/mod-mda-Limiter.lv2/modgui/screenshot-mda-limiter.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later OR MIT
+  block_face: true

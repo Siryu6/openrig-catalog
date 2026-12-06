@@ -17,3 +17,9 @@ description: >-
   The high-gain member of the Airwindows amp family: thick and saturated, for heavy
   rhythm and sustained leads. Gain, tone, output and dry/wet. Follow it with a cabinet
   block.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

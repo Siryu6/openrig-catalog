@@ -16,3 +16,9 @@ summary: Tube-style saturation with input trim.
 description: >-
   Adds the asymmetric warmth of a tube stage. Input sets the level and Tube the
   amount, from a light glow to clear grit.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

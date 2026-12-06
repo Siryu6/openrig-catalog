@@ -17,3 +17,9 @@ summary: A guitar compressor with a soft knee and a blend for parallel use.
 description: Threshold, ratio, soft knee, attack, release and level, with a blend
   for parallel compression and a gain reduction meter. Below the threshold the
   signal passes untouched.
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

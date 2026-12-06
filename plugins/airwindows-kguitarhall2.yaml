@@ -17,3 +17,9 @@ summary: Hall reverb voiced for guitar that puts it in a loud room.
 description: >-
   A reverb tuned for guitar that places the amp in a big, live room. Regeneration,
   derez, filter, early reflections, position and dry/wet.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

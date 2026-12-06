@@ -17,3 +17,9 @@ summary: Adaptable instrument amp with EQ, speaker and gate.
 description: >-
   An all-in-one amp with drive, presence, a four-band EQ, high and low speaker
   voicing, a gate and output. Works on its own, without a separate cabinet block.
+picture:
+  file: airwindows-logo.png
+  source: >-
+    https://github.com/airwindows/airwindows/blob/b2b3533beb4fe1940dee3f0c13e4ccf2e775c137/clipper.svg
+  credit: Airwindows (Chris Johnson)
+  license: MIT

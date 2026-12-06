@@ -16,3 +16,10 @@ summary: Amp and speaker simulator with several models.
 description: >-
   Speaker and amp models with drive, bias and a resonant high-pass filter. Subtle when
   clean, comes alive with the drive turned up.
+picture:
+  file: mda-combo.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins/mod-mda-Combo.lv2/modgui/screenshot-mda-combo.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later OR MIT
+  block_face: true
