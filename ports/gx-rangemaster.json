@@ -1,0 +1,53 @@
+{
+  "uri": "http://guitarix.sourceforge.net/plugins/gx_rangem_#_rangem_",
+  "name": "GxRangeMaster",
+  "version": "43.0",
+  "license": "http://opensource.org/licenses/isc",
+  "classes": [
+    "FilterPlugin"
+  ],
+  "required_features": [],
+  "audio": {
+    "inputs": 1,
+    "outputs": 1
+  },
+  "ports_hash": "0767bef354977ae296e5e02d579f3ef28ae1812c19664ddf69440227e46b011e",
+  "ports": [
+    {
+      "index": 0,
+      "symbol": "out",
+      "name": "Out",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 1,
+      "symbol": "in",
+      "name": "In",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 2,
+      "symbol": "BOOST",
+      "name": "BOOST",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "unit": null
+    },
+    {
+      "index": 3,
+      "symbol": "WET_DRY",
+      "name": "WET_DRY",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "unit": null
+    }
+  ]
+}

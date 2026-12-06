@@ -1,0 +1,21 @@
+gx_vibe: declare std::min and std::max for the Faust code
+
+vibe.cc calls min() and max() unqualified, which GCC 12 refuses.
+
+--- a/src/LV2/gx_vibe.lv2/vibe.cc
++++ b/src/LV2/gx_vibe.lv2/vibe.cc
+@@ -22,9 +22,14 @@
+  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+  */
+ 
++#include <algorithm>
+ #include <cassert>
+ #include "gx_pluginlv2.h"
+ 
++// The Faust code below calls min() and max() unqualified
++using std::max;
++using std::min;
++
+ namespace vibe_mono_lfo_sine {
+ static int 	iVec0[2];
+ FAUSTFLOAT 	fslider0;

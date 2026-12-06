@@ -1,0 +1,131 @@
+{
+  "uri": "http://guitarix.sourceforge.net/plugins/gxechocat#echocat",
+  "name": "GxEchoCat",
+  "version": "43.0",
+  "license": "http://opensource.org/licenses/isc",
+  "classes": [
+    "DelayPlugin"
+  ],
+  "required_features": [],
+  "audio": {
+    "inputs": 1,
+    "outputs": 1
+  },
+  "ports_hash": "ad2029ce860b07fb3446bd639414c8ed00e412f433f9d8c6e6d69b16484d1409",
+  "ports": [
+    {
+      "index": 0,
+      "symbol": "input",
+      "name": "Input",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0.25,
+      "unit": null
+    },
+    {
+      "index": 1,
+      "symbol": "swell",
+      "name": "Swell",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null
+    },
+    {
+      "index": 2,
+      "symbol": "sustain",
+      "name": "Sustain",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null
+    },
+    {
+      "index": 3,
+      "symbol": "output",
+      "name": "Output",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 4,
+      "default": 1,
+      "unit": null
+    },
+    {
+      "index": 4,
+      "symbol": "bpm",
+      "name": "BPM",
+      "type": "control",
+      "direction": "in",
+      "min": 24,
+      "max": 360,
+      "default": 120,
+      "unit": null
+    },
+    {
+      "index": 5,
+      "symbol": "head1",
+      "name": "Head 1",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null,
+      "properties": [
+        "enumeration",
+        "integer"
+      ]
+    },
+    {
+      "index": 6,
+      "symbol": "head2",
+      "name": "Head 2",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null,
+      "properties": [
+        "enumeration",
+        "integer"
+      ]
+    },
+    {
+      "index": 7,
+      "symbol": "head3",
+      "name": "Head 3",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null,
+      "properties": [
+        "enumeration",
+        "integer"
+      ]
+    },
+    {
+      "index": 8,
+      "symbol": "out",
+      "name": "Out",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 9,
+      "symbol": "in",
+      "name": "In",
+      "type": "audio",
+      "direction": "in"
+    }
+  ]
+}

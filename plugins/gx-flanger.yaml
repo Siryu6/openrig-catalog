@@ -1,0 +1,27 @@
+id: gx-flanger
+package: guitarix
+uri: http://guitarix.sourceforge.net/plugins/gx_flanger#_flanger
+bundle: gx_flanger.lv2
+name: GxFlanger
+author: Hermann Meyer
+license: GPL-2.0-or-later
+family: Modulation
+subcategory: Flanger
+kind: pedal
+inspired_by: ''
+tags:
+- jet
+- sweep
+- feedback
+summary: Flanger with feedback, from subtle sweep to jet-plane whoosh.
+description: >-
+  A short modulated delay mixed with the dry signal. Rate, depth and width set the
+  sweep, and feedback, positive or negative, makes it ring like a jet taking off or
+  hollow and metallic.
+picture:
+  file: gx-flanger.png
+  source: >-
+    https://github.com/brummer10/guitarix/blob/516e9084e39698d249d25bada8d76f66b4b556da/trunk/src/LV2/gx_flanger.lv2/modgui/screenshot-gxflanger.png
+  credit: Hermann Meyer
+  license: GPL-2.0-or-later
+  block_face: true

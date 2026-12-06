@@ -1,0 +1,26 @@
+id: gx-mxrdist
+package: guitarix
+uri: http://guitarix.sourceforge.net/plugins/gx_mxrdist_#_mxrdist_
+bundle: gx_mxrdist.lv2
+name: GxMXRDist
+author: Hermann Meyer
+license: GPL-2.0-or-later
+family: Distortion
+subcategory: Distortion
+kind: pedal
+inspired_by: MXR Distortion+
+tags:
+- vintage
+- germanium
+- simple
+summary: Two-knob seventies distortion with germanium diode clipping.
+description: >-
+  A model of the simple yellow box from the seventies: an op-amp gain stage into
+  germanium diodes. Just drive and volume, from a fat boost to a raspy, compressed
+  distortion that loves single-coil pickups.
+picture:
+  file: guitarix-logo.png
+  source: >-
+    https://github.com/brummer10/guitarix/blob/516e9084e39698d249d25bada8d76f66b4b556da/trunk/pixmaps/gx_splash.png
+  credit: Guitarix team
+  license: GPL-2.0-or-later

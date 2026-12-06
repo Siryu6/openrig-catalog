@@ -1,0 +1,28 @@
+id: gx-rangemaster
+package: guitarix
+uri: http://guitarix.sourceforge.net/plugins/gx_rangem_#_rangem_
+bundle: gx_rangem.lv2
+name: GxRangeMaster
+author: Hermann Meyer
+license: GPL-2.0-or-later
+family: Distortion
+subcategory: Boost
+kind: pedal
+inspired_by: Dallas Rangemaster
+tags:
+- treble
+- germanium
+- vintage
+- boost
+summary: Germanium treble booster that pushes an amp into bright breakup.
+description: >-
+  A single germanium transistor that boosts the upper mids and cuts the lows, the
+  trick behind many sixties and seventies British lead tones. Put it before a
+  crunchy amp; the mix knob blends it with the dry signal.
+picture:
+  file: gx-rangemaster.png
+  source: >-
+    https://github.com/brummer10/guitarix/blob/516e9084e39698d249d25bada8d76f66b4b556da/trunk/src/LV2/gx_rangem.lv2/modgui/screenshot-gxrangemaster.png
+  credit: Hermann Meyer
+  license: GPL-2.0-or-later
+  block_face: true
