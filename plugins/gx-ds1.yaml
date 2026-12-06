@@ -1,0 +1,26 @@
+id: gx-ds1
+package: guitarix
+uri: http://guitarix.sourceforge.net/plugins/gx_bossds1_#_bossds1_
+bundle: gx_bossds1.lv2
+name: GxDS1
+author: Hermann Meyer
+license: GPL-2.0-or-later
+family: Distortion
+subcategory: Distortion
+kind: pedal
+inspired_by: Boss DS-1
+tags:
+- classic
+- rock
+- punk
+summary: Bright, hard-clipping distortion from the classic orange pedal.
+description: >-
+  A circuit simulation of the best-known compact distortion, oversampled to keep it
+  smooth. Drive, tone and level work like on the pedal: crunchy at low drive, a
+  buzzing wall of rock and punk when cranked.
+picture:
+  file: guitarix-logo.png
+  source: >-
+    https://github.com/brummer10/guitarix/blob/516e9084e39698d249d25bada8d76f66b4b556da/trunk/pixmaps/gx_splash.png
+  credit: Guitarix team
+  license: GPL-2.0-or-later

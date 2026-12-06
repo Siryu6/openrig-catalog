@@ -1,0 +1,26 @@
+id: gx-bigmuff
+package: guitarix
+uri: http://guitarix.sourceforge.net/plugins/gx_bmp_#_bmp_
+bundle: gx_bmp.lv2
+name: GxBigMuffPi
+author: Hermann Meyer
+license: GPL-2.0-or-later
+family: Distortion
+subcategory: Fuzz
+kind: pedal
+inspired_by: Electro-Harmonix Big Muff Pi
+tags:
+- fuzz
+- sustain
+- scooped
+summary: Thick, sustaining fuzz with the famous scooped tone control.
+description: >-
+  A circuit simulation of the four-transistor fuzz behind countless stoner, grunge
+  and shoegaze records. Sustain sets the gain, the tone knob sweeps from dark to
+  bright through that deep mid scoop, and volume sets the output.
+picture:
+  file: guitarix-logo.png
+  source: >-
+    https://github.com/brummer10/guitarix/blob/516e9084e39698d249d25bada8d76f66b4b556da/trunk/pixmaps/gx_splash.png
+  credit: Guitarix team
+  license: GPL-2.0-or-later

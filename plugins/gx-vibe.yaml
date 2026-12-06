@@ -1,0 +1,27 @@
+id: gx-vibe
+package: guitarix
+uri: http://guitarix.sourceforge.net/plugins/gx_vibe_#_vibe_mono
+bundle: gx_vibe.lv2
+name: GxVibe
+author: Hermann Meyer
+license: GPL-2.0-or-later
+family: Modulation
+subcategory: Vibrato
+kind: pedal
+inspired_by: Uni-Vibe
+tags:
+- vintage
+- psychedelic
+- photocell
+summary: Throbbing photocell vibe, from watery chorus to deep vibrato.
+description: >-
+  A model of the late-sixties photocell phase shifter: four stages swept by a lamp
+  give that lopsided, liquid throb. Speed, depth, width and feedback shape the
+  swirl, and the mix knob moves it from chorus-like blend to full pitch vibrato.
+picture:
+  file: gx-vibe.png
+  source: >-
+    https://github.com/brummer10/guitarix/blob/516e9084e39698d249d25bada8d76f66b4b556da/trunk/src/LV2/gx_vibe.lv2/modgui/screenshot-gxvibemono.png
+  credit: Hermann Meyer
+  license: GPL-2.0-or-later
+  block_face: true

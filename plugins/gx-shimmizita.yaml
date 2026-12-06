@@ -1,0 +1,29 @@
+id: gx-shimmizita
+package: guitarix
+uri: http://guitarix.sourceforge.net/plugins/gx_shimmizita_#_shimmizita_
+bundle: gx_shimmizita.lv2
+name: GxShimmizita
+author: Hermann Meyer
+license: GPL-2.0-or-later
+family: Reverb
+subcategory: Hall
+kind: space
+inspired_by: ''
+tags:
+- stereo
+- shimmer
+- ambient
+- pitch
+summary: Stereo shimmer reverb, a pitch shifter inside a lush hall.
+description: >-
+  Built on Fons Adriaensen's zita-rev1 hall, with a pitch shifter in its feedback
+  loop so the tail climbs or falls as it decays. Shift goes up to six semitones
+  either way, with its own mix, and an envelope and slow modulation keep the cloud
+  moving. Made for ambient pads and swells.
+picture:
+  file: gx-shimmizita.png
+  source: >-
+    https://github.com/brummer10/guitarix/blob/516e9084e39698d249d25bada8d76f66b4b556da/trunk/src/LV2/gx_shimmizita.lv2/modgui/screenshot-gxshimmizita.png
+  credit: Hermann Meyer
+  license: GPL-2.0-or-later
+  block_face: true

@@ -1,0 +1,53 @@
+{
+  "uri": "http://guitarix.sourceforge.net/plugins/gx_gcb_95_#_gcb_95_",
+  "name": "Gxgcb_95",
+  "version": "43.0",
+  "license": "http://opensource.org/licenses/isc",
+  "classes": [
+    "ModulatorPlugin"
+  ],
+  "required_features": [],
+  "audio": {
+    "inputs": 1,
+    "outputs": 1
+  },
+  "ports_hash": "f22f0df81f773c35ee24b61761bd60f7a106bd6d3cbfe163742f4e824058e1a4",
+  "ports": [
+    {
+      "index": 0,
+      "symbol": "out",
+      "name": "Out",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 1,
+      "symbol": "in",
+      "name": "In",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 2,
+      "symbol": "VOLUME",
+      "name": "VOLUME",
+      "type": "control",
+      "direction": "in",
+      "min": -20,
+      "max": 4,
+      "default": 0,
+      "unit": null
+    },
+    {
+      "index": 3,
+      "symbol": "HOTPOTZ",
+      "name": "WAH",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "unit": null
+    }
+  ]
+}

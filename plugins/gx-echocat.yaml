@@ -1,0 +1,29 @@
+id: gx-echocat
+package: guitarix
+uri: http://guitarix.sourceforge.net/plugins/gxechocat#echocat
+bundle: gxechocat.lv2
+name: GxEchoCat
+author: Hermann Meyer
+license: GPL-2.0-or-later
+family: Delay
+subcategory: Tape delay
+kind: pedal
+inspired_by: Watkins Copicat
+tags:
+- tape
+- valve
+- vintage
+- multi-head
+summary: Valve tape echo with three playback heads you can switch in.
+description: >-
+  Models a sixties valve tape echo: a record head followed by playback heads at
+  fixed spacing, with tape wobble, hiss and a valve preamp. Switch heads on to build
+  rhythmic patterns, set the tempo, and use swell and sustain to let the repeats
+  build up or fade.
+picture:
+  file: gx-echocat.png
+  source: >-
+    https://github.com/brummer10/guitarix/blob/516e9084e39698d249d25bada8d76f66b4b556da/trunk/src/LV2/gxechocat.lv2/modgui/screenshot-gxechocat.png
+  credit: Hermann Meyer
+  license: GPL-2.0-or-later
+  block_face: true

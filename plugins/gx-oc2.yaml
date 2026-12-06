@@ -1,0 +1,27 @@
+id: gx-oc2
+package: guitarix
+uri: http://guitarix.sourceforge.net/plugins/gx_oc_2_#_oc_2_
+bundle: gx_oc_2.lv2
+name: GxOC-2
+author: Hermann Meyer
+license: GPL-2.0-or-later
+family: Modulation
+subcategory: Pitch
+kind: pedal
+inspired_by: Boss OC-2
+tags:
+- octave
+- bass
+- analog
+summary: Analog-style octave divider, one and two octaves below your note.
+description: >-
+  Adds a voice one octave and another two octaves below what you play, each with its
+  own level next to the direct signal. Like the original, it tracks single notes
+  best: play cleanly and it turns a riff into a bass line.
+picture:
+  file: gx-oc2.png
+  source: >-
+    https://github.com/brummer10/guitarix/blob/516e9084e39698d249d25bada8d76f66b4b556da/trunk/src/LV2/gx_oc_2.lv2/modgui/screenshot-gxoc2.png
+  credit: Hermann Meyer
+  license: GPL-2.0-or-later
+  block_face: true

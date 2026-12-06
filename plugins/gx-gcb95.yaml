@@ -1,0 +1,27 @@
+id: gx-gcb95
+package: guitarix
+uri: http://guitarix.sourceforge.net/plugins/gx_gcb_95_#_gcb_95_
+bundle: gx_gcb_95.lv2
+name: GxGCB-95
+author: Hermann Meyer
+license: GPL-2.0-or-later
+family: Filter
+subcategory: Wah
+kind: pedal
+inspired_by: Dunlop Cry Baby GCB-95
+tags:
+- wah
+- expression
+- vintage
+summary: Classic wah pedal, made to be rocked with an expression pedal.
+description: >-
+  A circuit model of the best-selling wah, with its vocal, peaky sweep. Assign the
+  wah control to an expression pedal or a MIDI CC to rock it with your foot; volume
+  trims the output.
+picture:
+  file: gx-gcb95.png
+  source: >-
+    https://github.com/moddevices/mod-lv2-data/blob/bb1dc60e22d38ea4eb75352bba943ec15ce1d916/plugins-fixed/gx_gcb_95.lv2/modgui/screenshot-gxgcb95.png
+  credit: MOD Devices
+  license: GPL-2.0-or-later
+  block_face: true
