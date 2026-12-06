@@ -1,0 +1,27 @@
+id: metaltone
+package: metaltone
+uri: https://github.com/brummer10/MetalTone
+bundle: MetalTone.lv2
+name: MetalTone
+author: Hermann Meyer
+license: GPL-3.0-or-later
+family: Distortion
+subcategory: Distortion
+kind: pedal
+inspired_by: Boss MT-2 Metal Zone
+tags:
+- high-gain
+- modern
+- three-band
+summary: High-gain metal distortion with a sweepable mid control.
+description: >-
+  A circuit simulation of the famous black metal pedal: heavy, compressed gain
+  for modern rhythm and lead tones. Low and high shelves plus a sweepable middle
+  let you scoop or push the mids without an EQ block after it.
+picture:
+  file: metaltone.png
+  source: >-
+    https://github.com/brummer10/MetalTone/blob/cb631e6370e15b5887bb2dfd4a4874d67aaa969c/MetalTone/MOD/modgui/screenshot-metaltone.png
+  credit: Hermann Meyer (brummer10)
+  license: GPL-3.0-or-later
+  block_face: true
