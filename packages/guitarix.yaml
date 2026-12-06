@@ -9,4 +9,16 @@ source:
   url: https://github.com/brummer10/guitarix/releases/download/V0.47.0/guitarix2-0.47.0.tar.xz
   sha256: f18abd3bd2cb05960d00f15f36c63f97eb1759f9571977e3e42191ff16b9b467
 # Pinned by the PR the build opens (tools/pin_build.py)
-artifacts: {}
+artifacts:
+  aarch64:
+    url: https://github.com/Siryu6/openrig-catalog/releases/download/guitarix-0.47.0-2/guitarix-0.47.0-2-aarch64.tar.xz
+    sha256: ed7d2484bcfddbe0559f5f119bbe4fda8388c4ba7a77d523002ed64e41a70007
+    size: 6535224
+    format: tar.xz
+    root: guitarix-0.47.0-2
+  x86_64:
+    url: https://github.com/Siryu6/openrig-catalog/releases/download/guitarix-0.47.0-2/guitarix-0.47.0-2-x86_64.tar.xz
+    sha256: f1af9e3481debab093c0489da599520c061f73e46826fe0265ae7ff6ab3d86bd
+    size: 6537304
+    format: tar.xz
+    root: guitarix-0.47.0-2
