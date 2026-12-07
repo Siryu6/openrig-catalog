@@ -1,0 +1,26 @@
+id: orfx-envelope-filter
+package: openrig-fx
+uri: https://openrig.eu/plugins/envelope-filter
+bundle: or-envelope.lv2
+name: OR Envelope Filter
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Filter
+subcategory: Envelope filter
+kind: pedal
+inspired_by: ''
+tags:
+- auto-wah
+- funk
+- sweep
+summary: Auto-wah that follows your picking, low pass or band pass, up or down.
+description: Play softly and the filter barely opens; dig in and it swings toward
+  the top, then closes as the note fades. Low pass is round, band pass thinner and
+  more vocal, and Down flips the sweep. Sensitivity, attack, release, range and resonance,
+  with a mix to bring the dry signal back on bass.
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

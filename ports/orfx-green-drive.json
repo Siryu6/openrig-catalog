@@ -11,7 +11,7 @@
     "inputs": 1,
     "outputs": 1
   },
-  "ports_hash": "f16d0341737867f797d34524a0407f1f1c8c439ac8b54ef1396288bff8f1989b",
+  "ports_hash": "ba35994ca375b7dfc7a5b33e4ccbda60288fe94168dc82a630fc2be19c047209",
   "ports": [
     {
       "index": 0,
@@ -117,6 +117,20 @@
       "unit": "hz",
       "properties": [
         "logarithmic"
+      ]
+    },
+    {
+      "index": 8,
+      "symbol": "input_level",
+      "name": "Input Level",
+      "type": "control",
+      "direction": "in",
+      "min": -10,
+      "max": 24,
+      "default": -0.791812,
+      "unit": "db",
+      "properties": [
+        "hidden"
       ]
     }
   ]

@@ -1,0 +1,173 @@
+{
+  "uri": "https://openrig.eu/plugins/shimmer",
+  "name": "OR Shimmer",
+  "version": "2.0",
+  "license": "http://spdx.org/licenses/GPL-3.0-or-later",
+  "classes": [
+    "ReverbPlugin"
+  ],
+  "required_features": [],
+  "audio": {
+    "inputs": 2,
+    "outputs": 2
+  },
+  "ports_hash": "931daecbd226befbcdfe08adcb2d3eeadf0047f98fdcdb367b99681da05f030b",
+  "ports": [
+    {
+      "index": 0,
+      "symbol": "in_l",
+      "name": "In L",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 1,
+      "symbol": "in_r",
+      "name": "In R",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 2,
+      "symbol": "out_l",
+      "name": "Out L",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 3,
+      "symbol": "out_r",
+      "name": "Out R",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 4,
+      "symbol": "decay",
+      "name": "Decay",
+      "type": "control",
+      "direction": "in",
+      "min": 0.5,
+      "max": 30,
+      "default": 8,
+      "unit": "s",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 5,
+      "symbol": "shimmer",
+      "name": "Shimmer",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "unit": "pc"
+    },
+    {
+      "index": 6,
+      "symbol": "interval",
+      "name": "Interval",
+      "type": "control",
+      "direction": "in",
+      "min": -12,
+      "max": 12,
+      "default": 12,
+      "unit": "semitone12TET",
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": -12,
+          "label": "Octave down"
+        },
+        {
+          "value": 7,
+          "label": "Fifth up"
+        },
+        {
+          "value": 12,
+          "label": "Octave up"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "symbol": "tone",
+      "name": "Tone",
+      "type": "control",
+      "direction": "in",
+      "min": 0.1,
+      "max": 1,
+      "default": 0.45,
+      "unit": null
+    },
+    {
+      "index": 8,
+      "symbol": "predelay",
+      "name": "Pre-delay",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 250,
+      "default": 30,
+      "unit": "ms"
+    },
+    {
+      "index": 9,
+      "symbol": "modulation",
+      "name": "Modulation",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "unit": "pc"
+    },
+    {
+      "index": 10,
+      "symbol": "low_cut",
+      "name": "Low cut",
+      "type": "control",
+      "direction": "in",
+      "min": 20,
+      "max": 1000,
+      "default": 100,
+      "unit": "hz",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 11,
+      "symbol": "mix",
+      "name": "Mix",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 35,
+      "unit": "pc"
+    },
+    {
+      "index": 12,
+      "symbol": "enabled",
+      "name": "Enabled",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": null,
+      "properties": [
+        "integer",
+        "toggled"
+      ],
+      "designation": "enabled"
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "uri": "https://openrig.eu/plugins/phaser-stereo",
+  "name": "OR Phaser Stereo",
+  "version": "2.0",
+  "license": "http://spdx.org/licenses/GPL-3.0-or-later",
+  "classes": [
+    "PhaserPlugin"
+  ],
+  "required_features": [
+    "http://lv2plug.in/ns/ext/urid#map"
+  ],
+  "audio": {
+    "inputs": 2,
+    "outputs": 2
+  },
+  "ports_hash": "86a639ce76c13cd66516870448510d7e47b8299cef9495edfe84ffb551114795",
+  "ports": [
+    {
+      "index": 0,
+      "symbol": "in_l",
+      "name": "In L",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 1,
+      "symbol": "in_r",
+      "name": "In R",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 2,
+      "symbol": "out_l",
+      "name": "Out L",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 3,
+      "symbol": "out_r",
+      "name": "Out R",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 4,
+      "symbol": "rate",
+      "name": "Rate",
+      "type": "control",
+      "direction": "in",
+      "min": 0.05,
+      "max": 10,
+      "default": 0.5,
+      "unit": "hz",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 5,
+      "symbol": "sync",
+      "name": "Sync",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 11,
+      "default": 0,
+      "unit": null,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": 0,
+          "label": "Off"
+        },
+        {
+          "value": 1,
+          "label": "1/1"
+        },
+        {
+          "value": 2,
+          "label": "1/2"
+        },
+        {
+          "value": 3,
+          "label": "1/2."
+        },
+        {
+          "value": 4,
+          "label": "1/4"
+        },
+        {
+          "value": 5,
+          "label": "1/4."
+        },
+        {
+          "value": 6,
+          "label": "1/4T"
+        },
+        {
+          "value": 7,
+          "label": "1/8"
+        },
+        {
+          "value": 8,
+          "label": "1/8."
+        },
+        {
+          "value": 9,
+          "label": "1/8T"
+        },
+        {
+          "value": 10,
+          "label": "1/16"
+        },
+        {
+          "value": 11,
+          "label": "1/16T"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "symbol": "depth",
+      "name": "Depth",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 80,
+      "unit": "pc"
+    },
+    {
+      "index": 7,
+      "symbol": "feedback",
+      "name": "Feedback",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 85,
+      "default": 30,
+      "unit": "pc"
+    },
+    {
+      "index": 8,
+      "symbol": "stages",
+      "name": "Stages",
+      "type": "control",
+      "direction": "in",
+      "min": 4,
+      "max": 12,
+      "default": 4,
+      "unit": null,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": 4,
+          "label": "4 stages"
+        },
+        {
+          "value": 6,
+          "label": "6 stages"
+        },
+        {
+          "value": 8,
+          "label": "8 stages"
+        },
+        {
+          "value": 12,
+          "label": "12 stages"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "symbol": "mode",
+      "name": "Mode",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": null,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": 0,
+          "label": "Script"
+        },
+        {
+          "value": 1,
+          "label": "Modern"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "symbol": "mix",
+      "name": "Mix",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "unit": "pc"
+    },
+    {
+      "index": 11,
+      "symbol": "output",
+      "name": "Output",
+      "type": "control",
+      "direction": "in",
+      "min": -12,
+      "max": 6,
+      "default": 0,
+      "unit": "db"
+    },
+    {
+      "index": 12,
+      "symbol": "spread",
+      "name": "Spread",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 180,
+      "default": 90,
+      "unit": "degree"
+    },
+    {
+      "index": 13,
+      "symbol": "enabled",
+      "name": "Enabled",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": null,
+      "properties": [
+        "integer",
+        "toggled"
+      ],
+      "designation": "enabled"
+    },
+    {
+      "index": 14,
+      "symbol": "lfo_phase",
+      "name": "LFO phase",
+      "type": "control",
+      "direction": "out"
+    },
+    {
+      "index": 15,
+      "symbol": "events",
+      "name": "Events",
+      "type": "AtomPort",
+      "direction": "in"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "uri": "https://openrig.eu/plugins/swell",
+  "name": "OR Swell",
+  "version": "2.0",
+  "license": "http://spdx.org/licenses/GPL-3.0-or-later",
+  "classes": [
+    "ReverbPlugin"
+  ],
+  "required_features": [],
+  "audio": {
+    "inputs": 2,
+    "outputs": 2
+  },
+  "ports_hash": "f4e56055ecb1efefbf9af3caf63adba89d79fef3e2e3c59bb20d47e60e7a8b42",
+  "ports": [
+    {
+      "index": 0,
+      "symbol": "in_l",
+      "name": "In L",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 1,
+      "symbol": "in_r",
+      "name": "In R",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 2,
+      "symbol": "out_l",
+      "name": "Out L",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 3,
+      "symbol": "out_r",
+      "name": "Out R",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 4,
+      "symbol": "rise",
+      "name": "Rise",
+      "type": "control",
+      "direction": "in",
+      "min": 50,
+      "max": 4000,
+      "default": 800,
+      "unit": "ms",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 5,
+      "symbol": "decay",
+      "name": "Decay",
+      "type": "control",
+      "direction": "in",
+      "min": 0.5,
+      "max": 30,
+      "default": 6,
+      "unit": "s",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 6,
+      "symbol": "sensitivity",
+      "name": "Sensitivity",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "unit": "pc"
+    },
+    {
+      "index": 7,
+      "symbol": "swell",
+      "name": "Swell",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": 0,
+          "label": "Reverb"
+        },
+        {
+          "value": 1,
+          "label": "All"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "symbol": "tone",
+      "name": "Tone",
+      "type": "control",
+      "direction": "in",
+      "min": 0.1,
+      "max": 1,
+      "default": 0.45,
+      "unit": null
+    },
+    {
+      "index": 9,
+      "symbol": "predelay",
+      "name": "Pre-delay",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 250,
+      "default": 30,
+      "unit": "ms"
+    },
+    {
+      "index": 10,
+      "symbol": "modulation",
+      "name": "Modulation",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "unit": "pc"
+    },
+    {
+      "index": 11,
+      "symbol": "low_cut",
+      "name": "Low cut",
+      "type": "control",
+      "direction": "in",
+      "min": 20,
+      "max": 1000,
+      "default": 100,
+      "unit": "hz",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 12,
+      "symbol": "mix",
+      "name": "Mix",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 35,
+      "unit": "pc"
+    },
+    {
+      "index": 13,
+      "symbol": "enabled",
+      "name": "Enabled",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": null,
+      "properties": [
+        "integer",
+        "toggled"
+      ],
+      "designation": "enabled"
+    },
+    {
+      "index": 14,
+      "symbol": "swell_gain",
+      "name": "Swell level",
+      "type": "control",
+      "direction": "out"
+    }
+  ]
+}

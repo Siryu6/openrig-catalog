@@ -1,0 +1,28 @@
+id: orfx-flanger
+package: openrig-fx
+uri: https://openrig.eu/plugins/flanger
+bundle: or-flanger.lv2
+name: OR Flanger
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Modulation
+subcategory: Flanger
+kind: pedal
+inspired_by: ''
+tags:
+- bbd
+- thru-zero
+- tempo-sync
+- lfo
+summary: Bucket-brigade jet sweeps or thru-zero tape flanging.
+description: 'BBD is the analog pedal: hold a chord and the notches whoosh up and
+  down, ringing with regen up or hollow with it negative. Thru-zero is the tape trick,
+  where the copy passes the dry signal and everything cancels for a moment; that mode
+  adds 5 ms of latency, reported to the host. Manual, depth, regen from -95 to +95
+  %, sine or triangle, rate synced to the tempo.'
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

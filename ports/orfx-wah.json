@@ -1,0 +1,143 @@
+{
+  "uri": "https://openrig.eu/plugins/wah",
+  "name": "OR Wah",
+  "version": "2.0",
+  "license": "http://spdx.org/licenses/GPL-3.0-or-later",
+  "classes": [
+    "FilterPlugin"
+  ],
+  "required_features": [],
+  "audio": {
+    "inputs": 1,
+    "outputs": 1
+  },
+  "ports_hash": "86b46d6724d0cc7712b85b800d69df3bb788bd40c2858dbe834fa2597a1197a9",
+  "ports": [
+    {
+      "index": 0,
+      "symbol": "in",
+      "name": "In",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 1,
+      "symbol": "out",
+      "name": "Out",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 2,
+      "symbol": "pedal",
+      "name": "Pedal",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "unit": "pc"
+    },
+    {
+      "index": 3,
+      "symbol": "voicing",
+      "name": "Voicing",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": 0,
+          "label": "Vintage"
+        },
+        {
+          "value": 1,
+          "label": "Modern"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "symbol": "heel",
+      "name": "Heel",
+      "type": "control",
+      "direction": "in",
+      "min": 100,
+      "max": 1000,
+      "default": 350,
+      "unit": "hz",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 5,
+      "symbol": "toe",
+      "name": "Toe",
+      "type": "control",
+      "direction": "in",
+      "min": 800,
+      "max": 5000,
+      "default": 2200,
+      "unit": "hz",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 6,
+      "symbol": "resonance",
+      "name": "Resonance",
+      "type": "control",
+      "direction": "in",
+      "min": 1,
+      "max": 12,
+      "default": 4,
+      "unit": null,
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 7,
+      "symbol": "output",
+      "name": "Output",
+      "type": "control",
+      "direction": "in",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "unit": "db"
+    },
+    {
+      "index": 8,
+      "symbol": "enabled",
+      "name": "Enabled",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": null,
+      "properties": [
+        "integer",
+        "toggled"
+      ],
+      "designation": "enabled"
+    },
+    {
+      "index": 9,
+      "symbol": "sweep",
+      "name": "Sweep",
+      "type": "control",
+      "direction": "out"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+id: orfx-shimmer
+package: openrig-fx
+uri: https://openrig.eu/plugins/shimmer
+bundle: or-ambient.lv2
+name: OR Shimmer
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Reverb
+subcategory: Ambience
+kind: space
+inspired_by: ''
+tags:
+- shimmer
+- pitch
+- stereo
+- ambient
+summary: A lush reverb whose tail climbs in octaves as it fades.
+description: A modulated hall where every pass through the loop shifts part of the
+  tail, so a chord blooms into higher and higher octaves. An octave up, a fifth up
+  or an octave down, with shimmer from none, which is the plain reverb, to full. Decay
+  up to 30 seconds, tone, pre-delay and a low cut keep it clean.
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

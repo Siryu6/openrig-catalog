@@ -1,0 +1,27 @@
+id: orfx-wah
+package: openrig-fx
+uri: https://openrig.eu/plugins/wah
+bundle: or-wah.lv2
+name: OR Wah
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Filter
+subcategory: Wah
+kind: pedal
+inspired_by: ''
+tags:
+- expression
+- midi
+- sweep
+summary: An expression-pedal wah, vintage and throaty or modern and even.
+description: 'The classic inductor wah, modelled from how its peak moves as the pedal
+  turns: from about 350 Hz heel down to 2.2 kHz toe down. Vintage is narrow at the
+  heel and opens toward the toe with no bass under it; Modern keeps the Q even and
+  the low end, friendlier on high gain or bass. Heel, toe and resonance move the sweep;
+  a MIDI pedal''s steps are smoothed into a clean sweep.'
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later
