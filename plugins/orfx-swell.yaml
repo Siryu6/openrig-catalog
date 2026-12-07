@@ -1,0 +1,28 @@
+id: orfx-swell
+package: openrig-fx
+uri: https://openrig.eu/plugins/swell
+bundle: or-ambient.lv2
+name: OR Swell
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Reverb
+subcategory: Ambience
+kind: space
+inspired_by: ''
+tags:
+- swell
+- ambient
+- stereo
+- pad
+summary: A reverb that swells in after each note, for pads without picking.
+description: 'Takes the attack away: after each picked note the reverb fades in over
+  a rise time from 50 ms to 4 seconds, and on All the dry note swells too, like a
+  volume pedal rolled up. Sensitivity sets how soft a note still starts a swell, and
+  a new pick dips quickly before rising again. Decay, tone, pre-delay and a level
+  meter.'
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

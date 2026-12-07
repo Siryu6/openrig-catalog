@@ -1,0 +1,26 @@
+id: orfx-phaser-stereo
+package: openrig-fx
+uri: https://openrig.eu/plugins/phaser-stereo
+bundle: or-phaser.lv2
+name: OR Phaser Stereo
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Modulation
+subcategory: Phaser
+kind: pedal
+inspired_by: ''
+tags:
+- tempo-sync
+- feedback
+- stereo
+- lfo
+summary: Stereo phaser, script or modern, with a spread between sides.
+description: OR Phaser with a chain per side and a spread that moves the right sweep
+  away from the left. The same Script and Modern voicings, stage count, feedback and
+  tempo sync.
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

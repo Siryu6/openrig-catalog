@@ -1,0 +1,27 @@
+id: orfx-chorus
+package: openrig-fx
+uri: https://openrig.eu/plugins/chorus
+bundle: or-chorus.lv2
+name: OR Chorus
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Modulation
+subcategory: Chorus
+kind: pedal
+inspired_by: ''
+tags:
+- bbd
+- tempo-sync
+- lfo
+summary: Bucket-brigade or clean chorus, from a light shimmer to vibrato.
+description: A 7 ms delay swept by a triangle, as in the classic compact choruses.
+  BBD runs it through a compander, the line's dark filters and its soft headroom,
+  with optional hiss that only rides under the notes; Clean is the same sweep, full
+  band. Rate in hertz or synced to the tempo, depth, tone, and a mix where 100 % turns
+  it into a vibrato.
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

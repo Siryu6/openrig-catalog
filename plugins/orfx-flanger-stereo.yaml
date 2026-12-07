@@ -1,0 +1,27 @@
+id: orfx-flanger-stereo
+package: openrig-fx
+uri: https://openrig.eu/plugins/flanger-stereo
+bundle: or-flanger.lv2
+name: OR Flanger Stereo
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Modulation
+subcategory: Flanger
+kind: pedal
+inspired_by: ''
+tags:
+- bbd
+- thru-zero
+- tempo-sync
+- stereo
+- lfo
+summary: Stereo flanger, jet or thru-zero, with a spread between sides.
+description: OR Flanger with a line per side and a spread that sets the right sweep
+  apart from the left, so the jet moves across the stereo field. The same BBD and
+  thru-zero modes, regen and tempo sync.
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

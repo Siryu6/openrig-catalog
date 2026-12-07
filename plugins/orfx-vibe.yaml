@@ -1,0 +1,26 @@
+id: orfx-vibe
+package: openrig-fx
+uri: https://openrig.eu/plugins/vibe
+bundle: or-vibe.lv2
+name: OR Vibe
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Modulation
+subcategory: Vibrato
+kind: pedal
+inspired_by: ''
+tags:
+- photocell
+- tempo-sync
+- lfo
+summary: The lamp-and-photocell vibe throb, in chorus or vibrato.
+description: 'Four phase stages with uneven capacitors, swept by a modelled lamp that
+  heats faster than it cools and a photocell that lets go slowly. The sweep jumps
+  up, drifts down and narrows as the speed rises: that is the throb. Speed in hertz
+  or synced to the tempo, intensity, and the chorus or vibrato switch.'
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

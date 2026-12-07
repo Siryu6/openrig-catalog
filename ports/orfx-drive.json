@@ -11,7 +11,7 @@
     "inputs": 1,
     "outputs": 1
   },
-  "ports_hash": "c37579c56f91a99df749bdd86243f312d8d8e7011cb96501789f4639691fe9c2",
+  "ports_hash": "5776dc31d86f69faa9101f33ae8327d33b20471167d7f4ee1783607de794c30e",
   "ports": [
     {
       "index": 0,
@@ -119,6 +119,20 @@
         "toggled"
       ],
       "designation": "enabled"
+    },
+    {
+      "index": 8,
+      "symbol": "input_level",
+      "name": "Input Level",
+      "type": "control",
+      "direction": "in",
+      "min": -10,
+      "max": 24,
+      "default": -0.791812,
+      "unit": "db",
+      "properties": [
+        "hidden"
+      ]
     }
   ]
 }

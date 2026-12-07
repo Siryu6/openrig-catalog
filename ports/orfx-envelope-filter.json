@@ -1,0 +1,207 @@
+{
+  "uri": "https://openrig.eu/plugins/envelope-filter",
+  "name": "OR Envelope Filter",
+  "version": "2.0",
+  "license": "http://spdx.org/licenses/GPL-3.0-or-later",
+  "classes": [
+    "FilterPlugin"
+  ],
+  "required_features": [],
+  "audio": {
+    "inputs": 1,
+    "outputs": 1
+  },
+  "ports_hash": "d46302dcbbe31b23f9695a7b818496f68e0c1c32441a08034253bf2203e5452f",
+  "ports": [
+    {
+      "index": 0,
+      "symbol": "in",
+      "name": "In",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 1,
+      "symbol": "out",
+      "name": "Out",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 2,
+      "symbol": "sensitivity",
+      "name": "Sensitivity",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 40,
+      "default": 18,
+      "unit": "db"
+    },
+    {
+      "index": 3,
+      "symbol": "resonance",
+      "name": "Resonance",
+      "type": "control",
+      "direction": "in",
+      "min": 0.7,
+      "max": 12,
+      "default": 5,
+      "unit": null,
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 4,
+      "symbol": "low",
+      "name": "Low",
+      "type": "control",
+      "direction": "in",
+      "min": 50,
+      "max": 1000,
+      "default": 200,
+      "unit": "hz",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 5,
+      "symbol": "high",
+      "name": "High",
+      "type": "control",
+      "direction": "in",
+      "min": 400,
+      "max": 8000,
+      "default": 2500,
+      "unit": "hz",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 6,
+      "symbol": "direction",
+      "name": "Direction",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": 0,
+          "label": "Up"
+        },
+        {
+          "value": 1,
+          "label": "Down"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "symbol": "type",
+      "name": "Type",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": 0,
+          "label": "Low pass"
+        },
+        {
+          "value": 1,
+          "label": "Band pass"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "symbol": "attack",
+      "name": "Attack",
+      "type": "control",
+      "direction": "in",
+      "min": 1,
+      "max": 100,
+      "default": 8,
+      "unit": "ms",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 9,
+      "symbol": "release",
+      "name": "Release",
+      "type": "control",
+      "direction": "in",
+      "min": 20,
+      "max": 2000,
+      "default": 200,
+      "unit": "ms",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 10,
+      "symbol": "mix",
+      "name": "Mix",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "unit": "pc"
+    },
+    {
+      "index": 11,
+      "symbol": "output",
+      "name": "Output",
+      "type": "control",
+      "direction": "in",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "unit": "db"
+    },
+    {
+      "index": 12,
+      "symbol": "enabled",
+      "name": "Enabled",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": null,
+      "properties": [
+        "integer",
+        "toggled"
+      ],
+      "designation": "enabled"
+    },
+    {
+      "index": 13,
+      "symbol": "sweep",
+      "name": "Sweep",
+      "type": "control",
+      "direction": "out"
+    }
+  ]
+}

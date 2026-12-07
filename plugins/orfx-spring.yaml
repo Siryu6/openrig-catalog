@@ -1,0 +1,27 @@
+id: orfx-spring
+package: openrig-fx
+uri: https://openrig.eu/plugins/spring
+bundle: or-spring.lv2
+name: OR Spring
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Reverb
+subcategory: Spring
+kind: space
+inspired_by: ''
+tags:
+- stereo
+- surf
+- trails
+summary: 'The amp spring tank: one to three springs, dwell, tension and drip.'
+description: A model of the spring tank in the back of an amp, where every echo comes
+  back as a rising chirp with a bright drip on top. Dwell drives the springs into
+  the squashed surf splash, tension makes them loose and deep or tight and bright.
+  One, two or three springs, spread to stereo, with filters on the reverb and trails
+  on bypass.
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

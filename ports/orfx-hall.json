@@ -1,0 +1,251 @@
+{
+  "uri": "https://openrig.eu/plugins/hall",
+  "name": "OR Hall",
+  "version": "2.0",
+  "license": "http://spdx.org/licenses/GPL-3.0-or-later",
+  "classes": [
+    "ReverbPlugin"
+  ],
+  "required_features": [],
+  "audio": {
+    "inputs": 2,
+    "outputs": 2
+  },
+  "ports_hash": "7982f40ea33c19a93c3b3ca9af78104f90cb10dcaac084149a89e78542f1735d",
+  "ports": [
+    {
+      "index": 0,
+      "symbol": "in_l",
+      "name": "In L",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 1,
+      "symbol": "in_r",
+      "name": "In R",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 2,
+      "symbol": "out_l",
+      "name": "Out L",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 3,
+      "symbol": "out_r",
+      "name": "Out R",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 4,
+      "symbol": "mode",
+      "name": "Mode",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "unit": null,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": 0,
+          "label": "Room"
+        },
+        {
+          "value": 1,
+          "label": "Hall"
+        },
+        {
+          "value": 2,
+          "label": "Cathedral"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "symbol": "size",
+      "name": "Size",
+      "type": "control",
+      "direction": "in",
+      "min": 50,
+      "max": 150,
+      "default": 100,
+      "unit": "pc"
+    },
+    {
+      "index": 6,
+      "symbol": "predelay",
+      "name": "Pre-delay",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 250,
+      "default": 20,
+      "unit": "ms"
+    },
+    {
+      "index": 7,
+      "symbol": "decay",
+      "name": "Decay",
+      "type": "control",
+      "direction": "in",
+      "min": 0.3,
+      "max": 30,
+      "default": 2.5,
+      "unit": "s",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 8,
+      "symbol": "low_decay",
+      "name": "Low decay",
+      "type": "control",
+      "direction": "in",
+      "min": 0.25,
+      "max": 2,
+      "default": 1.1,
+      "unit": null
+    },
+    {
+      "index": 9,
+      "symbol": "high_decay",
+      "name": "Damping",
+      "type": "control",
+      "direction": "in",
+      "min": 0.1,
+      "max": 1,
+      "default": 0.5,
+      "unit": null
+    },
+    {
+      "index": 10,
+      "symbol": "crossover_low",
+      "name": "Low crossover",
+      "type": "control",
+      "direction": "in",
+      "min": 50,
+      "max": 1000,
+      "default": 250,
+      "unit": "hz",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 11,
+      "symbol": "crossover_high",
+      "name": "High crossover",
+      "type": "control",
+      "direction": "in",
+      "min": 1000,
+      "max": 12000,
+      "default": 4000,
+      "unit": "hz",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 12,
+      "symbol": "early",
+      "name": "Early",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "unit": "pc"
+    },
+    {
+      "index": 13,
+      "symbol": "modulation",
+      "name": "Modulation",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "unit": "pc"
+    },
+    {
+      "index": 14,
+      "symbol": "low_cut",
+      "name": "Low cut",
+      "type": "control",
+      "direction": "in",
+      "min": 20,
+      "max": 1000,
+      "default": 80,
+      "unit": "hz",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 15,
+      "symbol": "high_cut",
+      "name": "High cut",
+      "type": "control",
+      "direction": "in",
+      "min": 1000,
+      "max": 20000,
+      "default": 20000,
+      "unit": "hz",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 16,
+      "symbol": "mix",
+      "name": "Mix",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "unit": "pc"
+    },
+    {
+      "index": 17,
+      "symbol": "freeze",
+      "name": "Freeze",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null,
+      "properties": [
+        "toggled"
+      ]
+    },
+    {
+      "index": 18,
+      "symbol": "enabled",
+      "name": "Enabled",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": null,
+      "properties": [
+        "integer",
+        "toggled"
+      ],
+      "designation": "enabled"
+    }
+  ]
+}

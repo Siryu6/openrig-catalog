@@ -1,0 +1,27 @@
+id: orfx-phaser
+package: openrig-fx
+uri: https://openrig.eu/plugins/phaser
+bundle: or-phaser.lv2
+name: OR Phaser
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Modulation
+subcategory: Phaser
+kind: pedal
+inspired_by: ''
+tags:
+- tempo-sync
+- feedback
+- lfo
+summary: The four-stage script phaser, or 4 to 12 stages with feedback.
+description: Script is the little four-stage phaser of the mid seventies, no feedback
+  and a lopsided sweep that lingers at the top. Modern gives 4, 6, 8 or 12 stages,
+  a feedback knob and an even sweep from 100 Hz to 4 kHz, from a gentle swirl to a
+  resonant jet. Rate in hertz or synced to the tempo; mode and stage changes never
+  click.
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later
