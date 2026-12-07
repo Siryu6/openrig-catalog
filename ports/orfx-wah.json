@@ -36,7 +36,10 @@
       "min": 0,
       "max": 100,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Pedal position, 0 % heel down to 100 % toe down: the control an expression pedal drives. Smoothed inside, so the 128 steps of a MIDI controller sweep without zipper noise.",
+      "order": 1,
+      "role": "pedalPosition"
     },
     {
       "index": 3,
@@ -48,6 +51,8 @@
       "max": 1,
       "default": 0,
       "unit": null,
+      "comment": "Vintage: the classic inductor wah, a narrow vocal peak at the heel opening up toward the toe, no bass under it. Modern: an even Q along the sweep and the low end kept under the peak.",
+      "order": 2,
       "properties": [
         "enumeration",
         "integer"
@@ -73,6 +78,9 @@
       "max": 1000,
       "default": 350,
       "unit": "hz",
+      "comment": "Centre of the peak with the pedal heel down.",
+      "order": 4,
+      "role": "sweepLow",
       "properties": [
         "logarithmic"
       ]
@@ -87,6 +95,9 @@
       "max": 5000,
       "default": 2200,
       "unit": "hz",
+      "comment": "Centre of the peak with the pedal toe down. The centre moves in equal octaves along the travel.",
+      "order": 5,
+      "role": "sweepHigh",
       "properties": [
         "logarithmic"
       ]
@@ -101,6 +112,9 @@
       "max": 12,
       "default": 4,
       "unit": null,
+      "comment": "Q of the peak in the middle of the travel; the voicing sets how it changes from heel to toe.",
+      "order": 3,
+      "role": "resonance",
       "properties": [
         "logarithmic"
       ]
@@ -114,7 +128,9 @@
       "min": -12,
       "max": 12,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "order": 6,
+      "role": "outputGain"
     },
     {
       "index": 8,
@@ -139,5 +155,68 @@
       "type": "control",
       "direction": "out"
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "Bass Wah",
+      "values": {
+        "heel": 150,
+        "output": 0,
+        "pedal": 50,
+        "resonance": 3,
+        "toe": 1200,
+        "voicing": 1
+      }
+    },
+    {
+      "name": "Cocked Wah",
+      "values": {
+        "heel": 350,
+        "output": 0,
+        "pedal": 40,
+        "resonance": 5,
+        "toe": 2200,
+        "voicing": 0
+      }
+    },
+    {
+      "name": "Modern",
+      "values": {
+        "heel": 350,
+        "output": 0,
+        "pedal": 50,
+        "resonance": 4,
+        "toe": 2200,
+        "voicing": 1
+      }
+    },
+    {
+      "name": "Vintage",
+      "values": {
+        "heel": 350,
+        "output": 0,
+        "pedal": 50,
+        "resonance": 4,
+        "toe": 2200,
+        "voicing": 0
+      }
+    },
+    {
+      "name": "Wide Vocal",
+      "values": {
+        "heel": 300,
+        "output": 0,
+        "pedal": 50,
+        "resonance": 6,
+        "toe": 2800,
+        "voicing": 0
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Expression-pedal wah, vintage and modern",
+    "view": "SweepView",
+    "knob_style": "Plain"
+  }
 }

@@ -36,7 +36,10 @@
       "min": -60,
       "max": 0,
       "default": -30,
-      "unit": "db"
+      "unit": "db",
+      "comment": "Level above which the signal is compressed; lower it for more sustain.",
+      "order": 1,
+      "role": "threshold"
     },
     {
       "index": 3,
@@ -48,6 +51,9 @@
       "max": 20,
       "default": 4,
       "unit": null,
+      "comment": "Decibels in for one decibel out above the threshold.",
+      "order": 2,
+      "role": "ratio",
       "properties": [
         "logarithmic"
       ]
@@ -61,7 +67,10 @@
       "min": 0,
       "max": 24,
       "default": 6,
-      "unit": "db"
+      "unit": "db",
+      "comment": "Width of the soft knee around the threshold.",
+      "order": 3,
+      "role": "knee"
     },
     {
       "index": 5,
@@ -73,6 +82,9 @@
       "max": 100,
       "default": 5,
       "unit": "ms",
+      "comment": "Time to clamp down; longer lets the pick attack through.",
+      "order": 4,
+      "role": "attack",
       "properties": [
         "logarithmic"
       ]
@@ -87,6 +99,9 @@
       "max": 2000,
       "default": 150,
       "unit": "ms",
+      "comment": "Time to let go once the level falls.",
+      "order": 5,
+      "role": "release",
       "properties": [
         "logarithmic"
       ]
@@ -100,7 +115,10 @@
       "min": 0,
       "max": 30,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "comment": "Makeup gain of the compressed signal.",
+      "order": 6,
+      "role": "makeup"
     },
     {
       "index": 8,
@@ -111,7 +129,10 @@
       "min": 0,
       "max": 100,
       "default": 100,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Share of the compressed signal; the rest is the dry signal (parallel compression).",
+      "order": 7,
+      "role": "mix"
     },
     {
       "index": 9,
@@ -136,5 +157,61 @@
       ],
       "designation": "enabled"
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "Country Squash",
+      "values": {
+        "attack": 1,
+        "knee": 6,
+        "level": 12,
+        "mix": 100,
+        "ratio": 10,
+        "release": 250,
+        "threshold": -38
+      }
+    },
+    {
+      "name": "Funk Snap",
+      "values": {
+        "attack": 25,
+        "knee": 6,
+        "level": 6,
+        "mix": 100,
+        "ratio": 6,
+        "release": 80,
+        "threshold": -30
+      }
+    },
+    {
+      "name": "Parallel Sustain",
+      "values": {
+        "attack": 3,
+        "knee": 6,
+        "level": 16,
+        "mix": 50,
+        "ratio": 20,
+        "release": 400,
+        "threshold": -42
+      }
+    },
+    {
+      "name": "Studio Smooth",
+      "values": {
+        "attack": 15,
+        "knee": 6,
+        "level": 5,
+        "mix": 100,
+        "ratio": 3,
+        "release": 200,
+        "threshold": -26
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Smooth guitar compression",
+    "view": "DynamicsView",
+    "knob_style": "Plain"
+  }
 }

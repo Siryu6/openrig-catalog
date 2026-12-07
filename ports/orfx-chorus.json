@@ -39,6 +39,9 @@
       "max": 10,
       "default": 0.8,
       "unit": "hz",
+      "comment": "LFO frequency when Sync is off.",
+      "order": 1,
+      "role": "lfoRate",
       "properties": [
         "logarithmic"
       ]
@@ -53,6 +56,9 @@
       "max": 11,
       "default": 0,
       "unit": null,
+      "comment": "Note value of one LFO cycle at the host tempo; Off uses Rate.",
+      "order": 6,
+      "role": "lfoTempoDivision",
       "properties": [
         "enumeration",
         "integer"
@@ -117,7 +123,10 @@
       "min": 0,
       "max": 100,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Sweep of the delay, up to 3 ms either side of 7 ms.",
+      "order": 2,
+      "role": "lfoDepth"
     },
     {
       "index": 5,
@@ -128,7 +137,10 @@
       "min": 0,
       "max": 100,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Dry to wet at constant power: 50 % is the classic chorus, 100 % a vibrato.",
+      "order": 3,
+      "role": "mix"
     },
     {
       "index": 6,
@@ -139,7 +151,9 @@
       "min": 0,
       "max": 100,
       "default": 75,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Low pass on the wet signal, from 1 kHz (0 %) to 16 kHz (100 %).",
+      "order": 4
     },
     {
       "index": 7,
@@ -151,6 +165,8 @@
       "max": 1,
       "default": 0,
       "unit": null,
+      "comment": "BBD: companded, darker bucket-brigade line. Clean: full-band delay line.",
+      "order": 5,
       "properties": [
         "enumeration",
         "integer"
@@ -176,6 +192,7 @@
       "max": 1,
       "default": 0,
       "unit": null,
+      "comment": "Hiss of the bucket-brigade line, inside its compander (BBD only).",
       "properties": [
         "toggled"
       ]
@@ -189,7 +206,9 @@
       "min": -12,
       "max": 6,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "order": 7,
+      "role": "outputGain"
     },
     {
       "index": 10,
@@ -221,5 +240,91 @@
       "type": "AtomPort",
       "direction": "in"
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "BBD Vibrato",
+      "values": {
+        "depth": 35,
+        "mix": 100,
+        "mode": 0,
+        "noise": 0,
+        "output": 0,
+        "rate": 5.5,
+        "sync": 0,
+        "tone": 70
+      }
+    },
+    {
+      "name": "Classic BBD",
+      "values": {
+        "depth": 55,
+        "mix": 50,
+        "mode": 0,
+        "noise": 0,
+        "output": 0,
+        "rate": 0.8,
+        "sync": 0,
+        "tone": 70
+      }
+    },
+    {
+      "name": "Lush Clean",
+      "values": {
+        "depth": 75,
+        "mix": 50,
+        "mode": 1,
+        "noise": 0,
+        "output": 0,
+        "rate": 0.45,
+        "sync": 0,
+        "tone": 85
+      }
+    },
+    {
+      "name": "Quarter Note Wobble",
+      "values": {
+        "depth": 70,
+        "mix": 55,
+        "mode": 0,
+        "noise": 0,
+        "output": 0,
+        "rate": 0.8,
+        "sync": 4,
+        "tone": 70
+      }
+    },
+    {
+      "name": "Slow Swirl",
+      "values": {
+        "depth": 100,
+        "mix": 50,
+        "mode": 0,
+        "noise": 0,
+        "output": 0,
+        "rate": 0.2,
+        "sync": 0,
+        "tone": 65
+      }
+    },
+    {
+      "name": "Subtle Doubler",
+      "values": {
+        "depth": 20,
+        "mix": 40,
+        "mode": 1,
+        "noise": 0,
+        "output": 0,
+        "rate": 0.15,
+        "sync": 0,
+        "tone": 90
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "BBD and clean chorus, tempo-synced",
+    "view": "LfoView",
+    "knob_style": "Plain"
+  }
 }

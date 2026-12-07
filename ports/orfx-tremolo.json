@@ -39,6 +39,9 @@
       "max": 20,
       "default": 5,
       "unit": "hz",
+      "comment": "LFO frequency when Sync is off.",
+      "order": 1,
+      "role": "lfoRate",
       "properties": [
         "logarithmic"
       ]
@@ -53,6 +56,9 @@
       "max": 11,
       "default": 0,
       "unit": null,
+      "comment": "Note value of one LFO cycle at the host tempo; Off uses Rate.",
+      "order": 4,
+      "role": "lfoTempoDivision",
       "properties": [
         "enumeration",
         "integer"
@@ -117,7 +123,9 @@
       "min": 0,
       "max": 100,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "order": 2,
+      "role": "lfoDepth"
     },
     {
       "index": 5,
@@ -128,7 +136,10 @@
       "min": 0,
       "max": 100,
       "default": 0,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "From a sine (0 %) to a rounded square (100 %).",
+      "order": 3,
+      "role": "lfoShape"
     },
     {
       "index": 6,
@@ -140,6 +151,7 @@
       "max": 2,
       "default": 0,
       "unit": null,
+      "order": 5,
       "properties": [
         "enumeration",
         "integer"
@@ -169,6 +181,9 @@
       "max": 2500,
       "default": 800,
       "unit": "hz",
+      "comment": "Split between the bands of the harmonic mode.",
+      "order": 6,
+      "role": "crossoverFrequency",
       "properties": [
         "logarithmic"
       ]
@@ -182,7 +197,9 @@
       "min": -12,
       "max": 6,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "order": 7,
+      "role": "outputGain"
     },
     {
       "index": 9,
@@ -228,5 +245,73 @@
       "type": "AtomPort",
       "direction": "out"
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "Harmonic Vintage",
+      "values": {
+        "crossover": 650,
+        "depth": 85,
+        "mode": 2,
+        "output": 0,
+        "rate": 4.2,
+        "shape": 0,
+        "sync": 0
+      }
+    },
+    {
+      "name": "Helicopter 1/16",
+      "values": {
+        "crossover": 800,
+        "depth": 100,
+        "mode": 0,
+        "output": 0,
+        "rate": 5,
+        "shape": 100,
+        "sync": 10
+      }
+    },
+    {
+      "name": "Opto Pulse",
+      "values": {
+        "crossover": 800,
+        "depth": 75,
+        "mode": 1,
+        "output": 0,
+        "rate": 5.5,
+        "shape": 40,
+        "sync": 0
+      }
+    },
+    {
+      "name": "Slow Swell",
+      "values": {
+        "crossover": 800,
+        "depth": 60,
+        "mode": 0,
+        "output": 0,
+        "rate": 1.2,
+        "shape": 0,
+        "sync": 0
+      }
+    },
+    {
+      "name": "Surf Chop",
+      "values": {
+        "crossover": 800,
+        "depth": 100,
+        "mode": 0,
+        "output": 0,
+        "rate": 7.5,
+        "shape": 85,
+        "sync": 0
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Tempo-synced tremolo, sine to square",
+    "view": "LfoView",
+    "knob_style": "Plain"
+  }
 }

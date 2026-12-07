@@ -3,9 +3,12 @@
 
     tools/extract_ports.py <plugin id> <bundle dir or .ttl file>...
 
-Writes ports/<plugin id>.json: the audio and control ports, the features the
-plugin requires and ports_hash, the fingerprint of its port contract (index,
-symbol and type of every port). The URI comes from plugins/<plugin id>.yaml.
+Writes ports/<plugin id>.json: the audio and control ports (with their
+description and, for plugins written for OpenRig, their place and role in the
+plugin's view), the features the plugin requires, its factory presets, how
+OpenRig draws it (the openrig: view vocabulary, when the plugin uses it) and
+ports_hash, the fingerprint of its port contract (index, symbol and type of
+every port). The URI comes from plugins/<plugin id>.yaml.
 
 Run it on the bundle that is published, after it is built: some projects
 (DPF, x42) generate their .ttl at build time.
@@ -24,6 +27,9 @@ LV2 = Namespace("http://lv2plug.in/ns/lv2core#")  # LV2["index"]: LV2.index is s
 UNITS = Namespace("http://lv2plug.in/ns/extensions/units#")
 PPROPS = Namespace("http://lv2plug.in/ns/ext/port-props#")
 DOAP = Namespace("http://usefulinc.com/ns/doap#")
+PSET = Namespace("http://lv2plug.in/ns/ext/presets#")
+# OpenRig's view vocabulary: how the app draws a plugin that describes itself
+OPENRIG = Namespace("https://openrig.eu/ns/view#")
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -54,6 +60,46 @@ def text(graph, subject, predicate):
         if v.language in (None, "en"):
             return str(v)
     return str(values[0]) if values else None
+
+
+def local(value):
+    """openrig:Signature -> "Signature"; a literal as text; None stays None"""
+    if value is None:
+        return None
+    if isinstance(value, URIRef):
+        return str(value).rsplit("#", 1)[-1].rsplit("/", 1)[-1]
+    return str(value)
+
+
+def presets(graph, plugin):
+    """Factory presets of the plugin: name and the control values they set"""
+    found = []
+    for preset in graph.subjects(LV2.appliesTo, plugin):
+        if (preset, RDF.type, PSET.Preset) not in graph:
+            continue
+        values = {}
+        for port in graph.objects(preset, LV2.port):
+            symbol, value = graph.value(port, LV2.symbol), graph.value(port, PSET.value)
+            if symbol is not None and value is not None:
+                values[str(symbol)] = number(value)
+        name = text(graph, preset, RDFS.label)
+        if name and values:
+            found.append({"name": name, "values": dict(sorted(values.items()))})
+    return sorted(found, key=lambda p: p["name"].lower())
+
+
+def openrig_view(graph, plugin):
+    """How OpenRig draws the plugin (family, tagline, view, faceplate)"""
+    fields = {
+        "family": OPENRIG.family,
+        "tagline": OPENRIG.tagline,
+        "view": OPENRIG.view,
+        "knob_style": OPENRIG.knobStyle,
+        "face_color": OPENRIG.faceColor,
+        "plate_name": OPENRIG.plateName,
+    }
+    view = {k: local(graph.value(plugin, p)) for k, p in fields.items()}
+    return {k: v for k, v in view.items() if v is not None}
 
 
 def unit(graph, port):
@@ -100,6 +146,15 @@ def extract(uri, sources):
             entry["max"] = number(graph.value(port, LV2.maximum))
             entry["default"] = number(graph.value(port, LV2.default))
             entry["unit"] = unit(graph, port)
+            comment = text(graph, port, RDFS.comment)
+            if comment:
+                entry["comment"] = " ".join(comment.split())
+            order = graph.value(port, OPENRIG.order)
+            if order is not None:
+                entry["order"] = int(order)
+            role = local(graph.value(port, OPENRIG.role))
+            if role:
+                entry["role"] = role
             props = sorted(PROPERTIES[p] for p in graph.objects(port, LV2.portProperty) if p in PROPERTIES)
             if props:
                 entry["properties"] = props
@@ -120,7 +175,7 @@ def extract(uri, sources):
     contract = "\n".join(f'{p["index"]} {p["symbol"]} {p["type"]} {p["direction"]}' for p in ports)
     minor = graph.value(plugin, LV2.minorVersion)
     micro = graph.value(plugin, LV2.microVersion)
-    return {
+    result = {
         "uri": uri,
         "name": text(graph, plugin, DOAP.name),
         "version": f"{minor}.{micro}" if minor is not None and micro is not None else None,
@@ -137,6 +192,13 @@ def extract(uri, sources):
         "ports_hash": hashlib.sha256(contract.encode()).hexdigest(),
         "ports": ports,
     }
+    factory = presets(graph, plugin)
+    if factory:
+        result["presets"] = factory
+    view = openrig_view(graph, plugin)
+    if view:
+        result["openrig"] = view
+    return result
 
 
 def main():
@@ -149,6 +211,7 @@ def main():
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     controls = [p for p in result["ports"] if p["type"] == "control" and p["direction"] == "in"]
     print(f"{out.relative_to(ROOT)}: {len(controls)} controls, "
+          f"{len(result.get('presets', []))} presets, "
           f"{result['audio']['inputs']} in / {result['audio']['outputs']} out")
 
 

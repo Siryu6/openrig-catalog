@@ -50,7 +50,10 @@
       "min": 0,
       "max": 250,
       "default": 15,
-      "unit": "ms"
+      "unit": "ms",
+      "comment": "Gap between the dry note and the start of the reverb. A change crossfades to the new time, without a pitch bend.",
+      "order": 3,
+      "role": "preDelay"
     },
     {
       "index": 5,
@@ -62,6 +65,9 @@
       "max": 20,
       "default": 2.2,
       "unit": "s",
+      "comment": "Time the reverb takes to fall by 60 dB at middle frequencies.",
+      "order": 1,
+      "role": "decay",
       "properties": [
         "logarithmic"
       ]
@@ -75,7 +81,10 @@
       "min": 0.25,
       "max": 2,
       "default": 0.8,
-      "unit": null
+      "unit": null,
+      "comment": "Decay of the lows as a multiple of Decay: below 1 keeps the low end tight.",
+      "order": 4,
+      "role": "decayLow"
     },
     {
       "index": 7,
@@ -86,7 +95,10 @@
       "min": 0.1,
       "max": 1,
       "default": 0.5,
-      "unit": null
+      "unit": null,
+      "comment": "Damping: decay of the highs as a multiple of Decay. Lower is darker, 1 is a bright metal plate.",
+      "order": 5,
+      "role": "decayHigh"
     },
     {
       "index": 8,
@@ -98,6 +110,9 @@
       "max": 1000,
       "default": 300,
       "unit": "hz",
+      "comment": "Frequency below which Low decay applies.",
+      "order": 6,
+      "role": "crossoverLow",
       "properties": [
         "logarithmic"
       ]
@@ -112,6 +127,9 @@
       "max": 12000,
       "default": 3500,
       "unit": "hz",
+      "comment": "Frequency above which High decay applies.",
+      "order": 7,
+      "role": "crossoverHigh",
       "properties": [
         "logarithmic"
       ]
@@ -126,6 +144,8 @@
       "max": 1000,
       "default": 100,
       "unit": "hz",
+      "comment": "High pass on the reverb only. Off at the minimum.",
+      "order": 8,
       "properties": [
         "logarithmic"
       ]
@@ -140,6 +160,8 @@
       "max": 20000,
       "default": 20000,
       "unit": "hz",
+      "comment": "Low pass on the reverb only. Off at the maximum.",
+      "order": 9,
       "properties": [
         "logarithmic"
       ]
@@ -153,7 +175,9 @@
       "min": 0,
       "max": 100,
       "default": 30,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Slow movement inside the plate: smooths metallic ringing, and adds a chorus-like shimmer when high.",
+      "order": 10
     },
     {
       "index": 13,
@@ -164,7 +188,10 @@
       "min": 0,
       "max": 100,
       "default": 25,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Up to 50 % the dry signal stays at unity and the reverb rises; above, the dry signal falls, to reverb only at 100 %.",
+      "order": 2,
+      "role": "mix"
     },
     {
       "index": 14,
@@ -176,6 +203,8 @@
       "max": 1,
       "default": 0,
       "unit": null,
+      "comment": "Holds the reverb as it is, endlessly, and lets no new sound in. Bypassing still lets it ring for up to 30 s.",
+      "order": 11,
       "properties": [
         "toggled"
       ]
@@ -196,5 +225,77 @@
       ],
       "designation": "enabled"
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "Dark Plate",
+      "values": {
+        "crossover_high": 3500,
+        "crossover_low": 300,
+        "decay": 3.5,
+        "freeze": 0,
+        "high_cut": 6000,
+        "high_decay": 0.25,
+        "low_cut": 100,
+        "low_decay": 0.8,
+        "mix": 28,
+        "modulation": 30,
+        "predelay": 25
+      }
+    },
+    {
+      "name": "Huge Shimmering Plate",
+      "values": {
+        "crossover_high": 3500,
+        "crossover_low": 300,
+        "decay": 9,
+        "freeze": 0,
+        "high_cut": 20000,
+        "high_decay": 0.6,
+        "low_cut": 100,
+        "low_decay": 0.8,
+        "mix": 35,
+        "modulation": 60,
+        "predelay": 40
+      }
+    },
+    {
+      "name": "Short Bright Plate",
+      "values": {
+        "crossover_high": 3500,
+        "crossover_low": 300,
+        "decay": 0.9,
+        "freeze": 0,
+        "high_cut": 20000,
+        "high_decay": 0.8,
+        "low_cut": 100,
+        "low_decay": 0.6,
+        "mix": 22,
+        "modulation": 30,
+        "predelay": 5
+      }
+    },
+    {
+      "name": "Studio Plate",
+      "values": {
+        "crossover_high": 3500,
+        "crossover_low": 300,
+        "decay": 2.2,
+        "freeze": 0,
+        "high_cut": 20000,
+        "high_decay": 0.5,
+        "low_cut": 100,
+        "low_decay": 0.8,
+        "mix": 25,
+        "modulation": 30,
+        "predelay": 15
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "A plate reverb with a frozen tail",
+    "view": "DecayCurveView",
+    "knob_style": "Plain"
+  }
 }

@@ -77,7 +77,12 @@ store is one way in, not the only one.
 `tools/build_index.py` writes `dist/catalog-v1.json`: packages, their
 artifacts, and for each plugin its texts, picture, audio inputs and outputs,
 required LV2 features, control ports and `ports_hash` (the fingerprint of its
-port layout, so an update that would break saved presets is caught). The
+port layout, so an update that would break saved presets is caught). When the
+bundle gives them, it also carries each control's description (`comment`), the
+factory presets (`presets`: name and the values they set) and, for plugins
+written for OpenRig, how the app draws them (`openrig`: family, tagline, view,
+faceplate; `order` and `role` on the controls). openrig.eu builds the OpenRig
+FX pages from these. The
 published index is signed; the signing key is not part of this repository.
 
 ## Publishing

@@ -40,10 +40,12 @@ PLUGIN_FIELDS = {
     "subcategory", "kind", "inspired_by", "tags", "summary", "description",
 }
 PICTURE_FIELDS = {"file", "source", "credit", "license"}
-# What the app needs from a control port
+# What the app needs from a control port; comment, order and role when the
+# plugin's bundle gives them (its description, and its place and role in the
+# plugin's view, in OpenRig's openrig: vocabulary)
 CONTROL_FIELDS = (
     "index", "symbol", "name", "min", "max", "default", "unit",
-    "properties", "scale_points", "designation",
+    "properties", "scale_points", "designation", "comment", "order", "role",
 )
 
 
@@ -149,8 +151,25 @@ def check_plugin(problems, path, plugin, packages, families, kinds):
     ports = ROOT / "ports" / f"{path.stem}.json"
     if not ports.is_file():
         problems.add(where, f"ports/{ports.name} is missing: run tools/extract_ports.py on the bundle")
-    elif json.loads(ports.read_text()).get("uri") != plugin.get("uri"):
-        problems.add(where, f"ports/{ports.name} describes another URI")
+    else:
+        check_ports(problems, ports, plugin)
+
+
+def check_ports(problems, path, plugin):
+    where = f"ports/{path.name}"
+    ports = json.loads(path.read_text())
+    if ports.get("uri") != plugin.get("uri"):
+        problems.add(where, "describes another URI")
+    controls = {
+        p["symbol"] for p in ports.get("ports", [])
+        if p.get("type") == "control" and p.get("direction") == "in"
+    }
+    for preset in ports.get("presets", []):
+        if not preset.get("name") or not preset.get("values"):
+            problems.add(where, "a preset needs a name and values")
+        unknown = set(preset.get("values") or {}) - controls
+        if unknown:
+            problems.add(where, f"preset {preset.get('name')!r} sets unknown controls {', '.join(sorted(unknown))}")
 
 
 def picture_entry(picture, media_base):
@@ -187,6 +206,10 @@ def plugin_entry(plugin, media_base):
     entry["required_features"] = ports["required_features"]
     entry["ports_hash"] = ports["ports_hash"]
     entry["controls"] = controls
+    if ports.get("presets"):
+        entry["presets"] = ports["presets"]
+    if ports.get("openrig"):
+        entry["openrig"] = ports["openrig"]
     entry["media"] = {}
     if plugin.get("picture"):
         entry["media"]["picture"] = picture_entry(plugin["picture"], media_base)

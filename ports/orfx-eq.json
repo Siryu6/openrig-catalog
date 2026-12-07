@@ -37,6 +37,7 @@
       "max": 1,
       "default": 0,
       "unit": null,
+      "order": 1,
       "properties": [
         "toggled"
       ]
@@ -51,6 +52,8 @@
       "max": 400,
       "default": 80,
       "unit": "hz",
+      "comment": "High pass, 12 dB per octave.",
+      "order": 2,
       "properties": [
         "logarithmic"
       ]
@@ -65,6 +68,7 @@
       "max": 600,
       "default": 120,
       "unit": "hz",
+      "order": 3,
       "properties": [
         "logarithmic"
       ]
@@ -78,7 +82,9 @@
       "min": -15,
       "max": 15,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "comment": "Low shelf.",
+      "order": 4
     },
     {
       "index": 6,
@@ -90,6 +96,7 @@
       "max": 1500,
       "default": 400,
       "unit": "hz",
+      "order": 5,
       "properties": [
         "logarithmic"
       ]
@@ -103,7 +110,8 @@
       "min": -15,
       "max": 15,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "order": 6
     },
     {
       "index": 8,
@@ -115,6 +123,7 @@
       "max": 8,
       "default": 1,
       "unit": null,
+      "order": 7,
       "properties": [
         "logarithmic"
       ]
@@ -129,6 +138,7 @@
       "max": 4000,
       "default": 900,
       "unit": "hz",
+      "order": 8,
       "properties": [
         "logarithmic"
       ]
@@ -142,7 +152,8 @@
       "min": -15,
       "max": 15,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "order": 9
     },
     {
       "index": 11,
@@ -154,6 +165,7 @@
       "max": 8,
       "default": 1,
       "unit": null,
+      "order": 10,
       "properties": [
         "logarithmic"
       ]
@@ -168,6 +180,7 @@
       "max": 10000,
       "default": 2500,
       "unit": "hz",
+      "order": 11,
       "properties": [
         "logarithmic"
       ]
@@ -181,7 +194,8 @@
       "min": -15,
       "max": 15,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "order": 12
     },
     {
       "index": 14,
@@ -193,6 +207,7 @@
       "max": 8,
       "default": 1,
       "unit": null,
+      "order": 13,
       "properties": [
         "logarithmic"
       ]
@@ -207,6 +222,7 @@
       "max": 12000,
       "default": 4500,
       "unit": "hz",
+      "order": 14,
       "properties": [
         "logarithmic"
       ]
@@ -220,7 +236,9 @@
       "min": -15,
       "max": 15,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "comment": "High shelf.",
+      "order": 15
     },
     {
       "index": 17,
@@ -232,6 +250,7 @@
       "max": 1,
       "default": 0,
       "unit": null,
+      "order": 16,
       "properties": [
         "toggled"
       ]
@@ -246,6 +265,8 @@
       "max": 20000,
       "default": 8000,
       "unit": "hz",
+      "comment": "Low pass, 12 dB per octave.",
+      "order": 17,
       "properties": [
         "logarithmic"
       ]
@@ -259,7 +280,10 @@
       "min": -15,
       "max": 15,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "comment": "Output level, to match the bypassed level after boosts or cuts.",
+      "order": 18,
+      "role": "outputGain"
     },
     {
       "index": 20,
@@ -277,5 +301,105 @@
       ],
       "designation": "enabled"
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "De-Fizz",
+      "values": {
+        "high_cut": 7000,
+        "high_cut_on": 1,
+        "high_freq": 4500,
+        "high_gain": 0,
+        "high_mid_freq": 4500,
+        "high_mid_gain": -5,
+        "high_mid_q": 2,
+        "level": 0,
+        "low_cut": 80,
+        "low_cut_on": 0,
+        "low_freq": 120,
+        "low_gain": 0,
+        "low_mid_freq": 400,
+        "low_mid_gain": 0,
+        "low_mid_q": 1,
+        "mid_freq": 900,
+        "mid_gain": 0,
+        "mid_q": 1
+      }
+    },
+    {
+      "name": "Mid Push",
+      "values": {
+        "high_cut": 8000,
+        "high_cut_on": 0,
+        "high_freq": 4500,
+        "high_gain": 0,
+        "high_mid_freq": 2500,
+        "high_mid_gain": 0,
+        "high_mid_q": 1,
+        "level": -2,
+        "low_cut": 80,
+        "low_cut_on": 0,
+        "low_freq": 120,
+        "low_gain": 0,
+        "low_mid_freq": 400,
+        "low_mid_gain": 0,
+        "low_mid_q": 1,
+        "mid_freq": 800,
+        "mid_gain": 5,
+        "mid_q": 0.8
+      }
+    },
+    {
+      "name": "Scooped",
+      "values": {
+        "high_cut": 8000,
+        "high_cut_on": 0,
+        "high_freq": 4500,
+        "high_gain": 3,
+        "high_mid_freq": 2500,
+        "high_mid_gain": 0,
+        "high_mid_q": 1,
+        "level": 0,
+        "low_cut": 80,
+        "low_cut_on": 0,
+        "low_freq": 120,
+        "low_gain": 3,
+        "low_mid_freq": 400,
+        "low_mid_gain": 0,
+        "low_mid_q": 1,
+        "mid_freq": 700,
+        "mid_gain": -6,
+        "mid_q": 0.7
+      }
+    },
+    {
+      "name": "Tighten",
+      "values": {
+        "high_cut": 9000,
+        "high_cut_on": 1,
+        "high_freq": 4500,
+        "high_gain": 0,
+        "high_mid_freq": 2500,
+        "high_mid_gain": 0,
+        "high_mid_q": 1,
+        "level": 0,
+        "low_cut": 90,
+        "low_cut_on": 1,
+        "low_freq": 120,
+        "low_gain": 0,
+        "low_mid_freq": 400,
+        "low_mid_gain": 0,
+        "low_mid_q": 1,
+        "mid_freq": 900,
+        "mid_gain": 0,
+        "mid_q": 1
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Five bands and two cuts, drawn as a curve",
+    "view": "EqView",
+    "knob_style": "Plain"
+  }
 }

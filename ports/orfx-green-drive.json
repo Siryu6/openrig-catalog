@@ -36,7 +36,9 @@
       "min": 0,
       "max": 100,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "The 500 kΩ audio-taper pot in the op-amp's feedback: gain from 21 to 41 dB in the mids, less treble as it rises.",
+      "order": 1
     },
     {
       "index": 3,
@@ -47,7 +49,9 @@
       "min": 0,
       "max": 100,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "The active tone network after the fixed 723 Hz low pass: from a treble cut to a treble boost.",
+      "order": 2
     },
     {
       "index": 4,
@@ -58,7 +62,10 @@
       "min": -24,
       "max": 12,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "comment": "Output level; 0 dB is about the bypassed level at the middle of Drive.",
+      "order": 4,
+      "role": "outputGain"
     },
     {
       "index": 5,
@@ -70,6 +77,8 @@
       "max": 2,
       "default": 0,
       "unit": null,
+      "comment": "Classic: the original values. Fat: a larger capacitor in the gain leg, the clipped band reaching lower. Asymmetric: two diodes in series on one side, more output and even harmonics.",
+      "order": 5,
       "properties": [
         "enumeration",
         "integer"
@@ -115,6 +124,8 @@
       "max": 700,
       "default": 5,
       "unit": "hz",
+      "comment": "OpenRig: a 12 dB/octave high pass before the clipping, from 5 Hz (out of the way) to 700 Hz. Around 150 to 300 Hz in front of a high-gain amp, it keeps palm mutes tight.",
+      "order": 3,
       "properties": [
         "logarithmic"
       ]
@@ -129,9 +140,86 @@
       "max": 24,
       "default": -0.791812,
       "unit": "db",
+      "comment": "Set by the host: the analog level, in dBu, of a full-scale sine at the audio interface's input. The circuit is driven as hard as a guitar at that interface would drive the real pedal; a clean signal keeps its output level.",
+      "role": "inputCalibration",
       "properties": [
         "hidden"
       ]
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "Asymmetric Crunch",
+      "values": {
+        "drive": 70,
+        "input_level": -0.791812,
+        "level": -2,
+        "tight": 5,
+        "tone": 55,
+        "voicing": 2
+      }
+    },
+    {
+      "name": "Classic Green",
+      "values": {
+        "drive": 50,
+        "input_level": -0.791812,
+        "level": 0,
+        "tight": 5,
+        "tone": 50,
+        "voicing": 0
+      }
+    },
+    {
+      "name": "Clean Push",
+      "values": {
+        "drive": 0,
+        "input_level": -0.791812,
+        "level": 6,
+        "tight": 5,
+        "tone": 50,
+        "voicing": 0
+      }
+    },
+    {
+      "name": "Fat Rhythm",
+      "values": {
+        "drive": 40,
+        "input_level": -0.791812,
+        "level": 0,
+        "tight": 5,
+        "tone": 40,
+        "voicing": 1
+      }
+    },
+    {
+      "name": "Lead Hump",
+      "values": {
+        "drive": 80,
+        "input_level": -0.791812,
+        "level": 0,
+        "tight": 5,
+        "tone": 60,
+        "voicing": 0
+      }
+    },
+    {
+      "name": "Tight Boost",
+      "values": {
+        "drive": 0,
+        "input_level": -0.791812,
+        "level": 9,
+        "tight": 250,
+        "tone": 55,
+        "voicing": 0
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Signature",
+    "tagline": "The mid-hump overdrive, in circuit",
+    "knob_style": "Skirted",
+    "face_color": "#2E5A3A",
+    "plate_name": "GREEN"
+  }
 }

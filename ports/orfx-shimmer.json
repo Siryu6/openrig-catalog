@@ -51,6 +51,9 @@
       "max": 30,
       "default": 8,
       "unit": "s",
+      "comment": "Time the reverb takes to fall by 60 dB at middle frequencies.",
+      "order": 1,
+      "role": "decay",
       "properties": [
         "logarithmic"
       ]
@@ -64,7 +67,9 @@
       "min": 0,
       "max": 100,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Share of the reverb shifted by the interval on every pass through its loop: the higher, the faster the tail climbs (or sinks) octave after octave. 0 % is a plain reverb.",
+      "order": 2
     },
     {
       "index": 6,
@@ -76,6 +81,9 @@
       "max": 12,
       "default": 12,
       "unit": "semitone12TET",
+      "comment": "Pitch shift in the reverb's loop, semitones: an octave up (the classic shimmer), a fifth up, or an octave down. A change glides.",
+      "order": 5,
+      "role": "pitchShift",
       "properties": [
         "enumeration",
         "integer"
@@ -104,7 +112,10 @@
       "min": 0.1,
       "max": 1,
       "default": 0.45,
-      "unit": null
+      "unit": null,
+      "comment": "Decay of the highs as a multiple of Decay: low is a dark, soft tail, 1 keeps the highs as long as the mids.",
+      "order": 4,
+      "role": "decayHigh"
     },
     {
       "index": 8,
@@ -115,7 +126,10 @@
       "min": 0,
       "max": 250,
       "default": 30,
-      "unit": "ms"
+      "unit": "ms",
+      "comment": "Gap between the dry note and the start of the reverb. A change crossfades to the new time, without a pitch bend.",
+      "order": 6,
+      "role": "preDelay"
     },
     {
       "index": 9,
@@ -126,7 +140,9 @@
       "min": 0,
       "max": 100,
       "default": 40,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Slow movement inside the reverb: keeps sustained notes from ringing, and turns lush when high.",
+      "order": 7
     },
     {
       "index": 10,
@@ -138,6 +154,8 @@
       "max": 1000,
       "default": 100,
       "unit": "hz",
+      "comment": "High pass on the reverb only, so a long tail does not muddy the low end. Off at the minimum.",
+      "order": 8,
       "properties": [
         "logarithmic"
       ]
@@ -151,7 +169,10 @@
       "min": 0,
       "max": 100,
       "default": 35,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Up to 50 % the dry signal stays at unity and the reverb rises; above, the dry signal falls, to reverb only at 100 %.",
+      "order": 3,
+      "role": "mix"
     },
     {
       "index": 12,
@@ -169,5 +190,78 @@
       ],
       "designation": "enabled"
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "Deep Below",
+      "values": {
+        "decay": 6,
+        "interval": -12,
+        "low_cut": 60,
+        "mix": 35,
+        "modulation": 40,
+        "predelay": 30,
+        "shimmer": 45,
+        "tone": 0.35
+      }
+    },
+    {
+      "name": "Fifths Cathedral",
+      "values": {
+        "decay": 10,
+        "interval": 7,
+        "low_cut": 100,
+        "mix": 40,
+        "modulation": 60,
+        "predelay": 60,
+        "shimmer": 45,
+        "tone": 0.4
+      }
+    },
+    {
+      "name": "Heavenly",
+      "values": {
+        "decay": 8,
+        "interval": 12,
+        "low_cut": 150,
+        "mix": 40,
+        "modulation": 50,
+        "predelay": 40,
+        "shimmer": 60,
+        "tone": 0.5
+      }
+    },
+    {
+      "name": "Infinite Ascent",
+      "values": {
+        "decay": 14,
+        "interval": 12,
+        "low_cut": 200,
+        "mix": 50,
+        "modulation": 70,
+        "predelay": 80,
+        "shimmer": 85,
+        "tone": 0.55
+      }
+    },
+    {
+      "name": "Sparkle",
+      "values": {
+        "decay": 3.5,
+        "interval": 12,
+        "low_cut": 100,
+        "mix": 25,
+        "modulation": 40,
+        "predelay": 20,
+        "shimmer": 30,
+        "tone": 0.6
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Reverb rising in octaves",
+    "view": "DecayCurveView",
+    "knob_style": "Plain"
+  }
 }

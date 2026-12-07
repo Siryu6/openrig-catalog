@@ -51,6 +51,9 @@
       "max": 4000,
       "default": 800,
       "unit": "ms",
+      "comment": "Time the swell takes to rise from silence to full level after each note is picked.",
+      "order": 1,
+      "role": "attack",
       "properties": [
         "logarithmic"
       ]
@@ -65,6 +68,9 @@
       "max": 30,
       "default": 6,
       "unit": "s",
+      "comment": "Time the reverb takes to fall by 60 dB at middle frequencies.",
+      "order": 2,
+      "role": "decay",
       "properties": [
         "logarithmic"
       ]
@@ -78,7 +84,9 @@
       "min": 0,
       "max": 100,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "How soft a note may be and still start a swell: higher catches lighter picking, lower ignores hum and string noise. A note must also stand 6 dB above what was ringing.",
+      "order": 4
     },
     {
       "index": 7,
@@ -90,6 +98,8 @@
       "max": 1,
       "default": 0,
       "unit": null,
+      "comment": "What swells in after each note: the reverb only (the dry note keeps its attack), or everything, dry note included, like a volume pedal rolled up.",
+      "order": 5,
       "properties": [
         "enumeration",
         "integer"
@@ -114,7 +124,10 @@
       "min": 0.1,
       "max": 1,
       "default": 0.45,
-      "unit": null
+      "unit": null,
+      "comment": "Decay of the highs as a multiple of Decay: low is a dark, soft tail, 1 keeps the highs as long as the mids.",
+      "order": 6,
+      "role": "decayHigh"
     },
     {
       "index": 9,
@@ -125,7 +138,10 @@
       "min": 0,
       "max": 250,
       "default": 30,
-      "unit": "ms"
+      "unit": "ms",
+      "comment": "Gap between the dry note and the start of the reverb. A change crossfades to the new time, without a pitch bend.",
+      "order": 7,
+      "role": "preDelay"
     },
     {
       "index": 10,
@@ -136,7 +152,9 @@
       "min": 0,
       "max": 100,
       "default": 40,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Slow movement inside the reverb: keeps sustained notes from ringing, and turns lush when high.",
+      "order": 8
     },
     {
       "index": 11,
@@ -148,6 +166,8 @@
       "max": 1000,
       "default": 100,
       "unit": "hz",
+      "comment": "High pass on the reverb only, so a long tail does not muddy the low end. Off at the minimum.",
+      "order": 9,
       "properties": [
         "logarithmic"
       ]
@@ -161,7 +181,10 @@
       "min": 0,
       "max": 100,
       "default": 35,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Up to 50 % the dry signal stays at unity and the reverb rises; above, the dry signal falls, to reverb only at 100 %.",
+      "order": 3,
+      "role": "mix"
     },
     {
       "index": 13,
@@ -186,5 +209,69 @@
       "type": "control",
       "direction": "out"
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "Ambient Swell",
+      "values": {
+        "decay": 6,
+        "low_cut": 100,
+        "mix": 45,
+        "modulation": 40,
+        "predelay": 40,
+        "rise": 900,
+        "sensitivity": 50,
+        "swell": 0,
+        "tone": 0.45
+      }
+    },
+    {
+      "name": "Bowed",
+      "values": {
+        "decay": 2.5,
+        "low_cut": 100,
+        "mix": 25,
+        "modulation": 40,
+        "predelay": 15,
+        "rise": 250,
+        "sensitivity": 50,
+        "swell": 1,
+        "tone": 0.6
+      }
+    },
+    {
+      "name": "Endless Pad",
+      "values": {
+        "decay": 12,
+        "low_cut": 180,
+        "mix": 55,
+        "modulation": 65,
+        "predelay": 60,
+        "rise": 2000,
+        "sensitivity": 50,
+        "swell": 0,
+        "tone": 0.45
+      }
+    },
+    {
+      "name": "Slow Gear Pad",
+      "values": {
+        "decay": 4,
+        "low_cut": 100,
+        "mix": 35,
+        "modulation": 40,
+        "predelay": 30,
+        "rise": 600,
+        "sensitivity": 50,
+        "swell": 1,
+        "tone": 0.5
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Reverb that swells in after each note",
+    "view": "DecayCurveView",
+    "knob_style": "Plain"
+  }
 }
