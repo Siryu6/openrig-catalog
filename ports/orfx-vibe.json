@@ -39,6 +39,9 @@
       "max": 12,
       "default": 1.5,
       "unit": "hz",
+      "comment": "Lamp oscillator frequency when Sync is off. Faster, the lamp and photocell lag behind and the sweep narrows.",
+      "order": 1,
+      "role": "lfoRate",
       "properties": [
         "logarithmic"
       ]
@@ -53,6 +56,9 @@
       "max": 11,
       "default": 0,
       "unit": null,
+      "comment": "Note value of one oscillator cycle at the host tempo; Off uses Speed.",
+      "order": 4,
+      "role": "lfoTempoDivision",
       "properties": [
         "enumeration",
         "integer"
@@ -117,7 +123,10 @@
       "min": 0,
       "max": 100,
       "default": 70,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Swing of the lamp's drive: 0 % holds it half lit, 100 % sweeps it from dark to full.",
+      "order": 2,
+      "role": "lfoDepth"
     },
     {
       "index": 5,
@@ -129,6 +138,8 @@
       "max": 1,
       "default": 0,
       "unit": null,
+      "comment": "Chorus: the shifted signal mixed with the dry one, the throb. Vibrato: the shifted signal alone.",
+      "order": 3,
       "properties": [
         "enumeration",
         "integer"
@@ -153,7 +164,9 @@
       "min": -12,
       "max": 6,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "order": 5,
+      "role": "outputGain"
     },
     {
       "index": 7,
@@ -185,5 +198,73 @@
       "type": "AtomPort",
       "direction": "in"
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "Classic Throb",
+      "values": {
+        "intensity": 75,
+        "mode": 0,
+        "output": 0,
+        "speed": 1.5,
+        "sync": 0
+      }
+    },
+    {
+      "name": "Deep Vibrato",
+      "values": {
+        "intensity": 85,
+        "mode": 1,
+        "output": 0,
+        "speed": 5.5,
+        "sync": 0
+      }
+    },
+    {
+      "name": "Fast Chop",
+      "values": {
+        "intensity": 90,
+        "mode": 0,
+        "output": 0,
+        "speed": 7,
+        "sync": 0
+      }
+    },
+    {
+      "name": "Gentle Vibrato",
+      "values": {
+        "intensity": 45,
+        "mode": 1,
+        "output": 0,
+        "speed": 3,
+        "sync": 0
+      }
+    },
+    {
+      "name": "Quarter Note Pulse",
+      "values": {
+        "intensity": 85,
+        "mode": 0,
+        "output": 0,
+        "speed": 1.5,
+        "sync": 4
+      }
+    },
+    {
+      "name": "Slow Swell",
+      "values": {
+        "intensity": 100,
+        "mode": 0,
+        "output": 0,
+        "speed": 0.5,
+        "sync": 0
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Lamp-and-photocell vibe, chorus and vibrato",
+    "view": "LfoView",
+    "knob_style": "Plain"
+  }
 }

@@ -36,7 +36,9 @@
       "min": 0,
       "max": 100,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "The 100 kΩ audio-taper pot in the op-amp's feedback: from unity to 67 dB of gain, the op-amp's bandwidth closing as it rises.",
+      "order": 1
     },
     {
       "index": 3,
@@ -47,7 +49,9 @@
       "min": 0,
       "max": 100,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "The passive filter after the diodes, from 475 Hz to 32 kHz: up is brighter (the original's Filter turned down).",
+      "order": 2
     },
     {
       "index": 4,
@@ -58,7 +62,10 @@
       "min": -24,
       "max": 12,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "comment": "Output level; 0 dB is about the bypassed level at the middle of Distortion.",
+      "order": 3,
+      "role": "outputGain"
     },
     {
       "index": 5,
@@ -70,6 +77,8 @@
       "max": 2,
       "default": 0,
       "unit": null,
+      "comment": "The clipping diodes to ground, level-matched at the middle of Distortion. Silicon: the original, tight. LED: clipping later, more open. None: the op-amp clips on its own rails, slew-limited, rawer.",
+      "order": 4,
       "properties": [
         "enumeration",
         "integer"
@@ -115,9 +124,70 @@
       "max": 24,
       "default": -0.791812,
       "unit": "db",
+      "comment": "Set by the host: the analog level, in dBu, of a full-scale sine at the audio interface's input. The circuit is driven as hard as a guitar at that interface would drive the real pedal; a clean signal keeps its output level.",
+      "role": "inputCalibration",
       "properties": [
         "hidden"
       ]
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "Classic Black",
+      "values": {
+        "distortion": 60,
+        "input_level": -0.791812,
+        "level": 0,
+        "tone": 50,
+        "voicing": 0
+      }
+    },
+    {
+      "name": "Grit",
+      "values": {
+        "distortion": 30,
+        "input_level": -0.791812,
+        "level": 0,
+        "tone": 60,
+        "voicing": 0
+      }
+    },
+    {
+      "name": "Open LED",
+      "values": {
+        "distortion": 70,
+        "input_level": -0.791812,
+        "level": 0,
+        "tone": 55,
+        "voicing": 1
+      }
+    },
+    {
+      "name": "Raw Rails",
+      "values": {
+        "distortion": 80,
+        "input_level": -0.791812,
+        "level": 0,
+        "tone": 35,
+        "voicing": 2
+      }
+    },
+    {
+      "name": "Wall",
+      "values": {
+        "distortion": 90,
+        "input_level": -0.791812,
+        "level": -2,
+        "tone": 40,
+        "voicing": 0
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Signature",
+    "tagline": "Op-amp hard clipping, in circuit",
+    "knob_style": "Domed",
+    "face_color": "#1E1E21",
+    "plate_name": "BLACK"
+  }
 }

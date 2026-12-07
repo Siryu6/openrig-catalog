@@ -36,7 +36,10 @@
       "min": -90,
       "max": -20,
       "default": -60,
-      "unit": "db"
+      "unit": "db",
+      "comment": "Level that opens the gate; it closes 6 dB lower.",
+      "order": 1,
+      "role": "threshold"
     },
     {
       "index": 3,
@@ -48,6 +51,9 @@
       "max": 2000,
       "default": 150,
       "unit": "ms",
+      "comment": "Time the gate takes to close over its whole range.",
+      "order": 3,
+      "role": "release",
       "properties": [
         "logarithmic"
       ]
@@ -61,7 +67,9 @@
       "min": 0,
       "max": 500,
       "default": 20,
-      "unit": "ms"
+      "unit": "ms",
+      "comment": "Time the gate stays open after the signal falls below the closing level.",
+      "order": 4
     },
     {
       "index": 5,
@@ -72,7 +80,10 @@
       "min": -90,
       "max": 0,
       "default": -90,
-      "unit": "db"
+      "unit": "db",
+      "comment": "How far the closed gate lowers the signal; -90 dB mutes, a few dB is a gentle expander.",
+      "order": 2,
+      "role": "range"
     },
     {
       "index": 6,
@@ -97,5 +108,49 @@
       ],
       "designation": "enabled"
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "High Gain",
+      "values": {
+        "decay": 120,
+        "hold": 15,
+        "range": -90,
+        "threshold": -55
+      }
+    },
+    {
+      "name": "Natural",
+      "values": {
+        "decay": 300,
+        "hold": 30,
+        "range": -90,
+        "threshold": -65
+      }
+    },
+    {
+      "name": "Soft Expander",
+      "values": {
+        "decay": 500,
+        "hold": 50,
+        "range": -18,
+        "threshold": -60
+      }
+    },
+    {
+      "name": "Tight Riffs",
+      "values": {
+        "decay": 40,
+        "hold": 5,
+        "range": -90,
+        "threshold": -48
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Silence between the notes",
+    "view": "DynamicsView",
+    "knob_style": "Plain"
+  }
 }

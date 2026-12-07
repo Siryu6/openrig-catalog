@@ -50,7 +50,9 @@
       "min": 0,
       "max": 10,
       "default": 5,
-      "unit": null
+      "unit": null,
+      "comment": "How hard the driver pushes the springs: more reverb, then a squashed, gritty splash near the top, like the dwell knob of an amp's reverb unit.",
+      "order": 3
     },
     {
       "index": 5,
@@ -62,6 +64,9 @@
       "max": 8,
       "default": 2,
       "unit": "s",
+      "comment": "Time the reverb takes to fall by 60 dB below the drip; the drip itself fades a little faster.",
+      "order": 1,
+      "role": "decay",
       "properties": [
         "logarithmic"
       ]
@@ -75,7 +80,9 @@
       "min": 0,
       "max": 100,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Loose springs (low) are slow, long chirps and a deep boing; tight springs (high) are quicker and brighter.",
+      "order": 5
     },
     {
       "index": 7,
@@ -86,7 +93,9 @@
       "min": 0,
       "max": 100,
       "default": 40,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Level of the bright, falling chirps above the springs' transition: the wet surf drip.",
+      "order": 4
     },
     {
       "index": 8,
@@ -98,6 +107,8 @@
       "max": 3,
       "default": 2,
       "unit": null,
+      "comment": "Springs in the tank. One is the plainest and most metallic; two and three are denser and spread to stereo.",
+      "order": 6,
       "properties": [
         "enumeration",
         "integer"
@@ -127,6 +138,8 @@
       "max": 1000,
       "default": 20,
       "unit": "hz",
+      "comment": "High pass on the reverb only. Off at the minimum.",
+      "order": 7,
       "properties": [
         "logarithmic"
       ]
@@ -141,6 +154,8 @@
       "max": 20000,
       "default": 20000,
       "unit": "hz",
+      "comment": "Low pass on the reverb only. Off at the maximum.",
+      "order": 8,
       "properties": [
         "logarithmic"
       ]
@@ -154,7 +169,10 @@
       "min": 0,
       "max": 100,
       "default": 25,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Up to 50 % the dry signal stays at unity and the reverb rises; above, the dry signal falls, to reverb only at 100 %.",
+      "order": 2,
+      "role": "mix"
     },
     {
       "index": 12,
@@ -172,5 +190,65 @@
       ],
       "designation": "enabled"
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "Amp Spring",
+      "values": {
+        "decay": 2,
+        "drip": 35,
+        "dwell": 5,
+        "high_cut": 20000,
+        "low_cut": 20,
+        "mix": 22,
+        "springs": 3,
+        "tension": 50
+      }
+    },
+    {
+      "name": "Dub Tank",
+      "values": {
+        "decay": 5.5,
+        "drip": 50,
+        "dwell": 6,
+        "high_cut": 20000,
+        "low_cut": 150,
+        "mix": 40,
+        "springs": 2,
+        "tension": 20
+      }
+    },
+    {
+      "name": "Short Single Spring",
+      "values": {
+        "decay": 0.9,
+        "drip": 20,
+        "dwell": 4,
+        "high_cut": 20000,
+        "low_cut": 20,
+        "mix": 20,
+        "springs": 1,
+        "tension": 75
+      }
+    },
+    {
+      "name": "Surf Drip",
+      "values": {
+        "decay": 3,
+        "drip": 85,
+        "dwell": 8.5,
+        "high_cut": 20000,
+        "low_cut": 20,
+        "mix": 45,
+        "springs": 2,
+        "tension": 40
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "A spring tank with drip",
+    "view": "DecayCurveView",
+    "knob_style": "Plain"
+  }
 }

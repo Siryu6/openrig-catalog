@@ -39,6 +39,9 @@
       "max": 10,
       "default": 0.25,
       "unit": "hz",
+      "comment": "LFO frequency when Sync is off.",
+      "order": 1,
+      "role": "lfoRate",
       "properties": [
         "logarithmic"
       ]
@@ -53,6 +56,9 @@
       "max": 11,
       "default": 0,
       "unit": null,
+      "comment": "Note value of one LFO cycle at the host tempo; Off uses Rate.",
+      "order": 8,
+      "role": "lfoTempoDivision",
       "properties": [
         "enumeration",
         "integer"
@@ -117,7 +123,10 @@
       "min": 0,
       "max": 100,
       "default": 70,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "BBD: how far the delay sweeps up from Manual, up to ten times it. Thru-zero: how far the delayed copy travels from Manual toward the dry signal; past 50 % it goes through it.",
+      "order": 2,
+      "role": "lfoDepth"
     },
     {
       "index": 5,
@@ -129,6 +138,8 @@
       "max": 5,
       "default": 0.5,
       "unit": "ms",
+      "comment": "Delay at the bottom of the sweep, where the notches are highest (the first one at 1/(2·delay) in BBD mode, 1/delay in thru-zero).",
+      "order": 3,
       "properties": [
         "logarithmic"
       ]
@@ -142,7 +153,10 @@
       "min": -95,
       "max": 95,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Share of the delayed signal fed back into the line: positive rings on the peaks between the notches (metallic), negative hollows the sound. The input into the line is lowered as it rises, so the level stays even.",
+      "order": 4,
+      "role": "feedback"
     },
     {
       "index": 7,
@@ -153,7 +167,10 @@
       "min": 0,
       "max": 100,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Dry to delayed: 50 % gives the deepest notches, 100 % a vibrato.",
+      "order": 5,
+      "role": "mix"
     },
     {
       "index": 8,
@@ -165,6 +182,8 @@
       "max": 1,
       "default": 0,
       "unit": null,
+      "comment": "BBD: the companded, band-limited bucket-brigade line of the analog flangers, no latency. Thru-zero: tape flanging, the dry signal delayed by 5 ms so the inverted copy can pass it; they cancel where they meet. Reports 5 ms of latency.",
+      "order": 6,
       "properties": [
         "enumeration",
         "integer"
@@ -190,6 +209,9 @@
       "max": 1,
       "default": 0,
       "unit": null,
+      "comment": "LFO waveform: triangle, the even sweep of the analog flangers, or sine, which lingers at the ends.",
+      "order": 7,
+      "role": "lfoWaveform",
       "properties": [
         "enumeration",
         "integer"
@@ -214,7 +236,9 @@
       "min": -12,
       "max": 6,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "order": 9,
+      "role": "outputGain"
     },
     {
       "index": 11,
@@ -253,5 +277,69 @@
       "type": "control",
       "direction": "out"
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "Classic Jet",
+      "values": {
+        "depth": 90,
+        "feedback": 70,
+        "manual": 0.3,
+        "mix": 50,
+        "mode": 0,
+        "output": 0,
+        "rate": 0.12,
+        "shape": 0,
+        "sync": 0
+      }
+    },
+    {
+      "name": "Metallic",
+      "values": {
+        "depth": 35,
+        "feedback": 90,
+        "manual": 0.25,
+        "mix": 50,
+        "mode": 0,
+        "output": 0,
+        "rate": 0.5,
+        "shape": 0,
+        "sync": 0
+      }
+    },
+    {
+      "name": "Subtle",
+      "values": {
+        "depth": 40,
+        "feedback": 20,
+        "manual": 1.5,
+        "mix": 35,
+        "mode": 0,
+        "output": 0,
+        "rate": 0.35,
+        "shape": 1,
+        "sync": 0
+      }
+    },
+    {
+      "name": "Thru-Zero",
+      "values": {
+        "depth": 100,
+        "feedback": 0,
+        "manual": 3,
+        "mix": 50,
+        "mode": 1,
+        "output": 0,
+        "rate": 0.15,
+        "shape": 1,
+        "sync": 0
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "BBD and thru-zero flanger, tempo-synced",
+    "view": "LfoView",
+    "knob_style": "Plain"
+  }
 }

@@ -37,6 +37,8 @@
       "max": 3,
       "default": 1,
       "unit": null,
+      "comment": "Boost: a clean gain stage that rounds off only when pushed. Overdrive: an op-amp with diodes in its feedback, the clean signal plus a clipped, mid-focused copy. Distortion: a high-gain op-amp clipped hard by diodes to ground, darker as the gain rises. Fuzz: a two-transistor stage clipping asymmetrically, thick with even harmonics. Changes crossfade.",
+      "order": 5,
       "properties": [
         "enumeration",
         "integer"
@@ -69,7 +71,9 @@
       "min": 0,
       "max": 100,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Gain into the clipping stage.",
+      "order": 1
     },
     {
       "index": 4,
@@ -80,7 +84,9 @@
       "min": 0,
       "max": 100,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Voiced per circuit: a treble shelf (boost), a treble cut (overdrive), a low-pass filter (distortion), a blend from bass to treble through a mid scoop (fuzz).",
+      "order": 2
     },
     {
       "index": 5,
@@ -91,7 +97,9 @@
       "min": -12,
       "max": 12,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "comment": "Low shelf before the clipping: less bass tightens the drive, more thickens it.",
+      "order": 3
     },
     {
       "index": 6,
@@ -102,7 +110,10 @@
       "min": -24,
       "max": 12,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "comment": "Output level; 0 dB is about the bypassed level at the middle of Drive, except for the boost, whose Drive is its gain.",
+      "order": 4,
+      "role": "outputGain"
     },
     {
       "index": 7,
@@ -130,9 +141,84 @@
       "max": 24,
       "default": -0.791812,
       "unit": "db",
+      "comment": "Set by the host: the analog level, in dBu, of a full-scale sine at the audio interface's input. The circuit is driven as hard as a guitar at that interface would drive the real pedal; a clean signal keeps its output level.",
+      "role": "inputCalibration",
       "properties": [
         "hidden"
       ]
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "Clean Boost",
+      "values": {
+        "bass": 0,
+        "drive": 60,
+        "input_level": -0.791812,
+        "level": 0,
+        "mode": 0,
+        "tone": 55
+      }
+    },
+    {
+      "name": "Crunch",
+      "values": {
+        "bass": -2,
+        "drive": 45,
+        "input_level": -0.791812,
+        "level": 0,
+        "mode": 2,
+        "tone": 60
+      }
+    },
+    {
+      "name": "Edge of Breakup",
+      "values": {
+        "bass": 0,
+        "drive": 25,
+        "input_level": -0.791812,
+        "level": 2,
+        "mode": 1,
+        "tone": 55
+      }
+    },
+    {
+      "name": "Mid Lead",
+      "values": {
+        "bass": -3,
+        "drive": 70,
+        "input_level": -0.791812,
+        "level": 0,
+        "mode": 1,
+        "tone": 60
+      }
+    },
+    {
+      "name": "Saturated Lead",
+      "values": {
+        "bass": 0,
+        "drive": 85,
+        "input_level": -0.791812,
+        "level": 0,
+        "mode": 2,
+        "tone": 45
+      }
+    },
+    {
+      "name": "Wall of Fuzz",
+      "values": {
+        "bass": 0,
+        "drive": 80,
+        "input_level": -0.791812,
+        "level": 0,
+        "mode": 3,
+        "tone": 50
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Boost, overdrive, distortion and fuzz",
+    "knob_style": "Plain"
+  }
 }

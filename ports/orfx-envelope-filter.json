@@ -36,7 +36,9 @@
       "min": 0,
       "max": 40,
       "default": 18,
-      "unit": "db"
+      "unit": "db",
+      "comment": "Gain into the envelope follower: the higher, the further a soft note sweeps the filter.",
+      "order": 1
     },
     {
       "index": 3,
@@ -48,6 +50,9 @@
       "max": 12,
       "default": 5,
       "unit": null,
+      "comment": "Q of the filter: the higher, the more vocal the quack.",
+      "order": 2,
+      "role": "resonance",
       "properties": [
         "logarithmic"
       ]
@@ -62,6 +67,9 @@
       "max": 1000,
       "default": 200,
       "unit": "hz",
+      "comment": "Filter frequency with no envelope (Up), or at a full envelope (Down).",
+      "order": 5,
+      "role": "sweepLow",
       "properties": [
         "logarithmic"
       ]
@@ -76,6 +84,9 @@
       "max": 8000,
       "default": 2500,
       "unit": "hz",
+      "comment": "Filter frequency at a full envelope (Up), or with no envelope (Down). The sweep moves in equal octaves.",
+      "order": 6,
+      "role": "sweepHigh",
       "properties": [
         "logarithmic"
       ]
@@ -90,6 +101,8 @@
       "max": 1,
       "default": 0,
       "unit": null,
+      "comment": "Up: playing harder opens the filter. Down: playing harder closes it.",
+      "order": 3,
       "properties": [
         "enumeration",
         "integer"
@@ -115,6 +128,8 @@
       "max": 1,
       "default": 0,
       "unit": null,
+      "comment": "Low pass: the round sweep of the classic envelope filters. Band pass: thinner, more vocal.",
+      "order": 4,
       "properties": [
         "enumeration",
         "integer"
@@ -140,6 +155,9 @@
       "max": 100,
       "default": 8,
       "unit": "ms",
+      "comment": "Time the envelope takes to rise 63 % of the way to a louder note.",
+      "order": 7,
+      "role": "attack",
       "properties": [
         "logarithmic"
       ]
@@ -154,6 +172,9 @@
       "max": 2000,
       "default": 200,
       "unit": "ms",
+      "comment": "Time the envelope takes to fall 63 % of the way as a note fades.",
+      "order": 8,
+      "role": "release",
       "properties": [
         "logarithmic"
       ]
@@ -167,7 +188,10 @@
       "min": 0,
       "max": 100,
       "default": 100,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Share of the filtered signal; the rest is the dry input.",
+      "order": 9,
+      "role": "mix"
     },
     {
       "index": 11,
@@ -178,7 +202,9 @@
       "min": -12,
       "max": 12,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "order": 10,
+      "role": "outputGain"
     },
     {
       "index": 12,
@@ -203,5 +229,103 @@
       "type": "control",
       "direction": "out"
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "Bass Funk",
+      "values": {
+        "attack": 8,
+        "direction": 0,
+        "high": 1200,
+        "low": 80,
+        "mix": 100,
+        "output": 0,
+        "release": 200,
+        "resonance": 6,
+        "sensitivity": 22,
+        "type": 0
+      }
+    },
+    {
+      "name": "Bubbles",
+      "values": {
+        "attack": 2,
+        "direction": 0,
+        "high": 2500,
+        "low": 200,
+        "mix": 100,
+        "output": 0,
+        "release": 60,
+        "resonance": 10,
+        "sensitivity": 24,
+        "type": 1
+      }
+    },
+    {
+      "name": "Down Sweep",
+      "values": {
+        "attack": 8,
+        "direction": 1,
+        "high": 3000,
+        "low": 300,
+        "mix": 100,
+        "output": 0,
+        "release": 200,
+        "resonance": 5,
+        "sensitivity": 12,
+        "type": 0
+      }
+    },
+    {
+      "name": "Funk Quack",
+      "values": {
+        "attack": 5,
+        "direction": 0,
+        "high": 2200,
+        "low": 250,
+        "mix": 100,
+        "output": 0,
+        "release": 150,
+        "resonance": 7,
+        "sensitivity": 20,
+        "type": 1
+      }
+    },
+    {
+      "name": "Smooth Up",
+      "values": {
+        "attack": 15,
+        "direction": 0,
+        "high": 2500,
+        "low": 200,
+        "mix": 100,
+        "output": 0,
+        "release": 400,
+        "resonance": 4,
+        "sensitivity": 16,
+        "type": 0
+      }
+    },
+    {
+      "name": "Touch Blend",
+      "values": {
+        "attack": 8,
+        "direction": 0,
+        "high": 2500,
+        "low": 200,
+        "mix": 50,
+        "output": 0,
+        "release": 200,
+        "resonance": 3,
+        "sensitivity": 18,
+        "type": 0
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Auto-wah, swept by the playing, up or down",
+    "view": "SweepView",
+    "knob_style": "Plain"
+  }
 }

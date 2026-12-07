@@ -53,6 +53,9 @@
       "max": 10,
       "default": 0.5,
       "unit": "hz",
+      "comment": "LFO frequency when Sync is off.",
+      "order": 1,
+      "role": "lfoRate",
       "properties": [
         "logarithmic"
       ]
@@ -67,6 +70,9 @@
       "max": 11,
       "default": 0,
       "unit": null,
+      "comment": "Note value of one LFO cycle at the host tempo; Off uses Rate.",
+      "order": 7,
+      "role": "lfoTempoDivision",
       "properties": [
         "enumeration",
         "integer"
@@ -131,7 +137,10 @@
       "min": 0,
       "max": 100,
       "default": 80,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Width of the sweep: 0 % holds the notches in the middle of the range.",
+      "order": 2,
+      "role": "lfoDepth"
     },
     {
       "index": 7,
@@ -142,7 +151,10 @@
       "min": 0,
       "max": 85,
       "default": 30,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Share of the stages' output fed back to their input, sharpening the peaks (Modern only).",
+      "order": 3,
+      "role": "feedback"
     },
     {
       "index": 8,
@@ -154,6 +166,8 @@
       "max": 12,
       "default": 4,
       "unit": null,
+      "comment": "All-pass stages: two notches per four stages (Modern only; Script has four).",
+      "order": 5,
       "properties": [
         "enumeration",
         "integer"
@@ -187,6 +201,8 @@
       "max": 1,
       "default": 1,
       "unit": null,
+      "comment": "Script: the four-stage, feedback-free phaser of the mid 1970s, swept linearly in hertz. Modern: 4 to 12 stages, feedback, a sweep even in octaves.",
+      "order": 4,
       "properties": [
         "enumeration",
         "integer"
@@ -211,7 +227,10 @@
       "min": 0,
       "max": 100,
       "default": 50,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "50 % gives the deepest notches; 100 % is a vibrato.",
+      "order": 8,
+      "role": "mix"
     },
     {
       "index": 11,
@@ -222,7 +241,9 @@
       "min": -12,
       "max": 6,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "order": 9,
+      "role": "outputGain"
     },
     {
       "index": 12,
@@ -233,7 +254,10 @@
       "min": 0,
       "max": 180,
       "default": 90,
-      "unit": "degree"
+      "unit": "degree",
+      "comment": "LFO phase of the right channel after the left.",
+      "order": 6,
+      "role": "stereoPhase"
     },
     {
       "index": 13,
@@ -265,5 +289,69 @@
       "type": "AtomPort",
       "direction": "in"
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "Modern Swoosh",
+      "values": {
+        "depth": 90,
+        "feedback": 60,
+        "mix": 50,
+        "mode": 1,
+        "output": 0,
+        "rate": 0.3,
+        "spread": 90,
+        "stages": 8,
+        "sync": 0
+      }
+    },
+    {
+      "name": "Resonant Six",
+      "values": {
+        "depth": 70,
+        "feedback": 80,
+        "mix": 50,
+        "mode": 1,
+        "output": 0,
+        "rate": 0.8,
+        "spread": 60,
+        "stages": 6,
+        "sync": 0
+      }
+    },
+    {
+      "name": "Script Slow",
+      "values": {
+        "depth": 100,
+        "feedback": 30,
+        "mix": 50,
+        "mode": 0,
+        "output": 0,
+        "rate": 0.6,
+        "spread": 90,
+        "stages": 4,
+        "sync": 0
+      }
+    },
+    {
+      "name": "Wide Twelve",
+      "values": {
+        "depth": 100,
+        "feedback": 40,
+        "mix": 50,
+        "mode": 1,
+        "output": 0,
+        "rate": 0.15,
+        "spread": 180,
+        "stages": 12,
+        "sync": 0
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Stereo script and modern phaser",
+    "view": "LfoView",
+    "knob_style": "Plain"
+  }
 }

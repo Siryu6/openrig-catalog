@@ -53,6 +53,9 @@
       "max": 2000,
       "default": 400,
       "unit": "ms",
+      "comment": "Time between echoes when Sync is off. Changes crossfade (digital) or glide like a tape motor or a BBD clock (tape, analog).",
+      "order": 1,
+      "role": "delayTime",
       "properties": [
         "logarithmic"
       ]
@@ -67,6 +70,9 @@
       "max": 11,
       "default": 0,
       "unit": null,
+      "comment": "Note value of the delay at the host tempo; Off uses Time.",
+      "order": 2,
+      "role": "delayTempoDivision",
       "properties": [
         "enumeration",
         "integer"
@@ -131,7 +137,10 @@
       "min": 0,
       "max": 110,
       "default": 35,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Share of each echo fed into the next. Above 100 % the echoes build up into a runaway, held by the saturation or the loop limiter.",
+      "order": 3,
+      "role": "feedback"
     },
     {
       "index": 7,
@@ -142,7 +151,10 @@
       "min": 0,
       "max": 100,
       "default": 40,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Level of the echoes added to the dry signal, which stays at unity.",
+      "order": 4,
+      "role": "wetLevel"
     },
     {
       "index": 8,
@@ -154,6 +166,8 @@
       "max": 2,
       "default": 0,
       "unit": null,
+      "comment": "Digital: clean repeats. Tape: darkening, saturating repeats with wow and flutter. Analog: a bucket-brigade line, darker as the time grows, with a softer clip and a chorus-like modulation.",
+      "order": 5,
       "properties": [
         "enumeration",
         "integer"
@@ -183,6 +197,8 @@
       "max": 1000,
       "default": 20,
       "unit": "hz",
+      "comment": "High pass in the feedback loop: each repeat gets thinner. Off at the minimum.",
+      "order": 6,
       "properties": [
         "logarithmic"
       ]
@@ -197,6 +213,8 @@
       "max": 20000,
       "default": 20000,
       "unit": "hz",
+      "comment": "Low pass in the feedback loop: each repeat gets darker. Off at the maximum.",
+      "order": 7,
       "properties": [
         "logarithmic"
       ]
@@ -210,7 +228,9 @@
       "min": 0,
       "max": 100,
       "default": 20,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Wow and flutter on tape, a slow chorus-like sweep on analog and digital.",
+      "order": 8
     },
     {
       "index": 12,
@@ -221,7 +241,9 @@
       "min": 0,
       "max": 100,
       "default": 33,
-      "unit": "pc"
+      "unit": "pc",
+      "comment": "Saturation of the tape or bucket-brigade line, from −6 to +12 dB into it (no effect on digital).",
+      "order": 9
     },
     {
       "index": 13,
@@ -232,7 +254,9 @@
       "min": 0,
       "max": 30,
       "default": 0,
-      "unit": "db"
+      "unit": "db",
+      "comment": "How far the echoes dip while the input is above the duck threshold; they come back when you stop playing.",
+      "order": 10
     },
     {
       "index": 14,
@@ -243,7 +267,9 @@
       "min": -60,
       "max": 0,
       "default": -30,
-      "unit": "db"
+      "unit": "db",
+      "comment": "Input level, dBFS, from which ducking takes effect.",
+      "order": 11
     },
     {
       "index": 15,
@@ -255,6 +281,8 @@
       "max": 1,
       "default": 1,
       "unit": null,
+      "comment": "Off: echoes only, for a parallel loop. The bypass still passes the dry signal.",
+      "order": 12,
       "properties": [
         "toggled"
       ]
@@ -269,6 +297,9 @@
       "max": 1,
       "default": 0,
       "unit": null,
+      "comment": "Echoes of both inputs alternate between left and right.",
+      "order": 13,
+      "role": "pingPong",
       "properties": [
         "toggled"
       ]
@@ -310,5 +341,85 @@
       "type": "AtomPort",
       "direction": "in"
     }
-  ]
+  ],
+  "presets": [
+    {
+      "name": "Ducked Lead",
+      "values": {
+        "drive": 33,
+        "dry": 1,
+        "duck": 15,
+        "duck_threshold": -36,
+        "feedback": 40,
+        "high_cut": 5000,
+        "level": 60,
+        "low_cut": 20,
+        "mode": 0,
+        "modulation": 20,
+        "ping_pong": 1,
+        "sync": 0,
+        "time": 450
+      }
+    },
+    {
+      "name": "Ping-Pong Quarter",
+      "values": {
+        "drive": 33,
+        "dry": 1,
+        "duck": 0,
+        "duck_threshold": -30,
+        "feedback": 45,
+        "high_cut": 20000,
+        "level": 45,
+        "low_cut": 20,
+        "mode": 0,
+        "modulation": 20,
+        "ping_pong": 1,
+        "sync": 4,
+        "time": 400
+      }
+    },
+    {
+      "name": "Tape Echo",
+      "values": {
+        "drive": 55,
+        "dry": 1,
+        "duck": 0,
+        "duck_threshold": -30,
+        "feedback": 45,
+        "high_cut": 20000,
+        "level": 45,
+        "low_cut": 120,
+        "mode": 1,
+        "modulation": 35,
+        "ping_pong": 0,
+        "sync": 0,
+        "time": 380
+      }
+    },
+    {
+      "name": "Wide Analog",
+      "values": {
+        "drive": 33,
+        "dry": 1,
+        "duck": 0,
+        "duck_threshold": -30,
+        "feedback": 50,
+        "high_cut": 20000,
+        "level": 40,
+        "low_cut": 20,
+        "mode": 2,
+        "modulation": 60,
+        "ping_pong": 0,
+        "sync": 0,
+        "time": 520
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Tempo-synced stereo echo, clean to worn",
+    "view": "EchoTimelineView",
+    "knob_style": "Plain"
+  }
 }
