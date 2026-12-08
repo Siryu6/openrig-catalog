@@ -1,0 +1,325 @@
+{
+  "uri": "https://openrig.eu/plugins/freeze",
+  "name": "OR Freeze",
+  "version": "2.0",
+  "license": "http://spdx.org/licenses/GPL-3.0-or-later",
+  "classes": [
+    "SpectralPlugin"
+  ],
+  "required_features": [
+    "http://lv2plug.in/ns/ext/urid#map"
+  ],
+  "audio": {
+    "inputs": 1,
+    "outputs": 1
+  },
+  "ports_hash": "dbc30e0a17040476b9430064babfdc77f99784b7cd6e9286d6081e3c9689ab89",
+  "ports": [
+    {
+      "index": 0,
+      "symbol": "in",
+      "name": "In",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 1,
+      "symbol": "out",
+      "name": "Out",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 2,
+      "symbol": "freeze",
+      "name": "Freeze",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null,
+      "comment": "The footswitch. Momentary: frozen while on (hold a momentary switch, or tap a latching one on and off). Latch: each press freezes the note just played, on top of what is held; hold the switch half a second to let everything go.",
+      "order": 10,
+      "properties": [
+        "toggled"
+      ]
+    },
+    {
+      "index": 3,
+      "symbol": "mode",
+      "name": "Mode",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null,
+      "comment": "How the Freeze switch acts: Momentary (frozen while on) or Latch (press to freeze and layer, hold to release; needs a momentary footswitch).",
+      "order": 8,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": 0,
+          "label": "Momentary"
+        },
+        {
+          "value": 1,
+          "label": "Latch"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "symbol": "attack",
+      "name": "Attack",
+      "type": "control",
+      "direction": "in",
+      "min": 20,
+      "max": 5000,
+      "default": 80,
+      "unit": "ms",
+      "comment": "Time the frozen sound takes to fade in after a press: short to catch the note, long to swell into a pad.",
+      "order": 3,
+      "role": "attack",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 5,
+      "symbol": "release",
+      "name": "Release",
+      "type": "control",
+      "direction": "in",
+      "min": 50,
+      "max": 10000,
+      "default": 600,
+      "unit": "ms",
+      "comment": "Time the frozen sound takes to fall 60 dB once released.",
+      "order": 4,
+      "role": "release",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 6,
+      "symbol": "layer",
+      "name": "Layer",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": null,
+      "comment": "A new freeze adds onto the sound held (off: it replaces it, crossfading over the attack).",
+      "order": 9,
+      "properties": [
+        "toggled"
+      ]
+    },
+    {
+      "index": 7,
+      "symbol": "layer_decay",
+      "name": "Layer Decay",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 24,
+      "default": 3,
+      "unit": "db",
+      "comment": "Level the layers already held lose at each new layer, so stacking does not build up without end.",
+      "order": 7
+    },
+    {
+      "index": 8,
+      "symbol": "texture",
+      "name": "Texture",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "unit": "pc",
+      "comment": "Movement inside the frozen sound: 0 holds the note exactly as played, higher values drift its partials into a shimmering wash.",
+      "order": 5
+    },
+    {
+      "index": 9,
+      "symbol": "tone",
+      "name": "Tone",
+      "type": "control",
+      "direction": "in",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "unit": "pc",
+      "comment": "Colour of the frozen sound: left darkens it (low pass down to 400 Hz), right thins it (high pass up to 800 Hz), centre leaves it as played.",
+      "order": 6
+    },
+    {
+      "index": 10,
+      "symbol": "level",
+      "name": "Level",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 150,
+      "default": 100,
+      "unit": "pc",
+      "comment": "Level of the frozen sound; 100 % is the level of the note captured.",
+      "order": 1
+    },
+    {
+      "index": 11,
+      "symbol": "dry",
+      "name": "Dry",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "unit": "pc",
+      "comment": "Level of the live signal, frozen or not.",
+      "order": 2
+    },
+    {
+      "index": 12,
+      "symbol": "enabled",
+      "name": "Enabled",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": null,
+      "properties": [
+        "integer",
+        "toggled"
+      ],
+      "designation": "enabled"
+    },
+    {
+      "index": 13,
+      "symbol": "frozen",
+      "name": "Frozen",
+      "type": "control",
+      "direction": "out"
+    },
+    {
+      "index": 14,
+      "symbol": "layers",
+      "name": "Layers",
+      "type": "control",
+      "direction": "out"
+    },
+    {
+      "index": 15,
+      "symbol": "spectrum",
+      "name": "Frozen spectrum",
+      "type": "AtomPort",
+      "direction": "out"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ambient Pad",
+      "values": {
+        "attack": 1200,
+        "dry": 100,
+        "freeze": 0,
+        "layer": 1,
+        "layer_decay": 3,
+        "level": 80,
+        "mode": 1,
+        "release": 4000,
+        "texture": 40,
+        "tone": -35
+      }
+    },
+    {
+      "name": "Drone Stack",
+      "values": {
+        "attack": 400,
+        "dry": 100,
+        "freeze": 0,
+        "layer": 1,
+        "layer_decay": 1.5,
+        "level": 70,
+        "mode": 1,
+        "release": 3000,
+        "texture": 25,
+        "tone": -15
+      }
+    },
+    {
+      "name": "Glass Swell",
+      "values": {
+        "attack": 2500,
+        "dry": 100,
+        "freeze": 0,
+        "layer": 1,
+        "layer_decay": 3,
+        "level": 100,
+        "mode": 0,
+        "release": 2500,
+        "texture": 65,
+        "tone": 25
+      }
+    },
+    {
+      "name": "Hard Cut",
+      "values": {
+        "attack": 20,
+        "dry": 100,
+        "freeze": 0,
+        "layer": 1,
+        "layer_decay": 3,
+        "level": 100,
+        "mode": 0,
+        "release": 50,
+        "texture": 0,
+        "tone": 0
+      }
+    },
+    {
+      "name": "Sustainer",
+      "values": {
+        "attack": 60,
+        "dry": 100,
+        "freeze": 0,
+        "layer": 1,
+        "layer_decay": 3,
+        "level": 100,
+        "mode": 0,
+        "release": 500,
+        "texture": 10,
+        "tone": 0
+      }
+    },
+    {
+      "name": "Under the Solo",
+      "values": {
+        "attack": 800,
+        "dry": 100,
+        "freeze": 0,
+        "layer": 0,
+        "layer_decay": 3,
+        "level": 60,
+        "mode": 1,
+        "release": 3000,
+        "texture": 30,
+        "tone": 40
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Holds the note you play, layer on layer",
+    "knob_style": "Plain"
+  }
+}

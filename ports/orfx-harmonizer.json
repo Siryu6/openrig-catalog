@@ -1,0 +1,698 @@
+{
+  "uri": "https://openrig.eu/plugins/harmonizer",
+  "name": "OR Harmonizer",
+  "version": "2.0",
+  "license": "http://spdx.org/licenses/GPL-3.0-or-later",
+  "classes": [
+    "PitchPlugin"
+  ],
+  "required_features": [],
+  "audio": {
+    "inputs": 1,
+    "outputs": 2
+  },
+  "ports_hash": "1a9b740fad3c3ad5d9979b80c5e79ac54b783d8d12b1dd9995338367c5441b0f",
+  "ports": [
+    {
+      "index": 0,
+      "symbol": "in",
+      "name": "In",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 1,
+      "symbol": "out_l",
+      "name": "Out L",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 2,
+      "symbol": "out_r",
+      "name": "Out R",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 3,
+      "symbol": "key",
+      "name": "Key",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 11,
+      "default": 0,
+      "unit": null,
+      "comment": "Key of the song: the tonic of the scale the harmonies stay in.",
+      "order": 1,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": 0,
+          "label": "C"
+        },
+        {
+          "value": 1,
+          "label": "C#"
+        },
+        {
+          "value": 2,
+          "label": "D"
+        },
+        {
+          "value": 3,
+          "label": "Eb"
+        },
+        {
+          "value": 4,
+          "label": "E"
+        },
+        {
+          "value": 5,
+          "label": "F"
+        },
+        {
+          "value": 6,
+          "label": "F#"
+        },
+        {
+          "value": 7,
+          "label": "G"
+        },
+        {
+          "value": 8,
+          "label": "Ab"
+        },
+        {
+          "value": 9,
+          "label": "A"
+        },
+        {
+          "value": 10,
+          "label": "Bb"
+        },
+        {
+          "value": 11,
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "symbol": "scale",
+      "name": "Scale",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "unit": null,
+      "comment": "Scale of the key. The voices' intervals are counted in its notes: a 3rd above is major or minor as the key has it. In the pentatonic scales an interval is the nearest of the five notes: a 3rd is a third or a fourth, a 6th a sixth or a seventh. Fixed ignores the key: a 3rd is always 4 semitones, a 5th 7, and the voices need no tracking (for chords too).",
+      "order": 2,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": 0,
+          "label": "Major"
+        },
+        {
+          "value": 1,
+          "label": "Minor"
+        },
+        {
+          "value": 2,
+          "label": "Dorian"
+        },
+        {
+          "value": 3,
+          "label": "Phrygian"
+        },
+        {
+          "value": 4,
+          "label": "Lydian"
+        },
+        {
+          "value": 5,
+          "label": "Mixolydian"
+        },
+        {
+          "value": 6,
+          "label": "Harmonic Minor"
+        },
+        {
+          "value": 7,
+          "label": "Melodic Minor"
+        },
+        {
+          "value": 8,
+          "label": "Major Pentatonic"
+        },
+        {
+          "value": 9,
+          "label": "Minor Pentatonic"
+        },
+        {
+          "value": 10,
+          "label": "Fixed"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "symbol": "voices",
+      "name": "Voices",
+      "type": "control",
+      "direction": "in",
+      "min": 1,
+      "max": 2,
+      "default": 1,
+      "unit": null,
+      "comment": "One harmony voice, or two (voice 2 fades in and out).",
+      "order": 3,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": 1,
+          "label": "One"
+        },
+        {
+          "value": 2,
+          "label": "Two"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "symbol": "v1_interval",
+      "name": "Voice 1",
+      "type": "control",
+      "direction": "in",
+      "min": -7,
+      "max": 7,
+      "default": 2,
+      "unit": null,
+      "comment": "Interval of the voice in scale steps from the note played: a 3rd above is two notes up the scale. A note outside the scale is harmonised like the nearest scale note (the one below on a tie), moved by as many semitones.",
+      "order": 4,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": -7,
+          "label": "Octave below"
+        },
+        {
+          "value": -6,
+          "label": "7th below"
+        },
+        {
+          "value": -5,
+          "label": "6th below"
+        },
+        {
+          "value": -4,
+          "label": "5th below"
+        },
+        {
+          "value": -3,
+          "label": "4th below"
+        },
+        {
+          "value": -2,
+          "label": "3rd below"
+        },
+        {
+          "value": -1,
+          "label": "2nd below"
+        },
+        {
+          "value": 0,
+          "label": "Unison"
+        },
+        {
+          "value": 1,
+          "label": "2nd above"
+        },
+        {
+          "value": 2,
+          "label": "3rd above"
+        },
+        {
+          "value": 3,
+          "label": "4th above"
+        },
+        {
+          "value": 4,
+          "label": "5th above"
+        },
+        {
+          "value": 5,
+          "label": "6th above"
+        },
+        {
+          "value": 6,
+          "label": "7th above"
+        },
+        {
+          "value": 7,
+          "label": "Octave above"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "symbol": "v1_level",
+      "name": "Voice 1 level",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 80,
+      "unit": "pc",
+      "comment": "Level of the voice, 100 % as loud as the guitar.",
+      "order": 5
+    },
+    {
+      "index": 8,
+      "symbol": "v1_pan",
+      "name": "Voice 1 pan",
+      "type": "control",
+      "direction": "in",
+      "min": -100,
+      "max": 100,
+      "default": -30,
+      "unit": "pc",
+      "comment": "Place of the voice between the left (−100 %) and the right (100 %) output, at equal power.",
+      "order": 11
+    },
+    {
+      "index": 9,
+      "symbol": "v1_detune",
+      "name": "Voice 1 detune",
+      "type": "control",
+      "direction": "in",
+      "min": -50,
+      "max": 50,
+      "default": 0,
+      "unit": "cent",
+      "comment": "Fine offset of the voice, cents: a few cents thicken it like a second player.",
+      "order": 12
+    },
+    {
+      "index": 10,
+      "symbol": "v1_delay",
+      "name": "Voice 1 delay",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 50,
+      "default": 0,
+      "unit": "ms",
+      "comment": "Extra delay of the voice, ms, crossfaded when changed: 10 to 30 ms sounds like another guitarist, and widens it.",
+      "order": 13
+    },
+    {
+      "index": 11,
+      "symbol": "v2_interval",
+      "name": "Voice 2",
+      "type": "control",
+      "direction": "in",
+      "min": -7,
+      "max": 7,
+      "default": 4,
+      "unit": null,
+      "comment": "Interval of the voice in scale steps from the note played: a 3rd above is two notes up the scale. A note outside the scale is harmonised like the nearest scale note (the one below on a tie), moved by as many semitones.",
+      "order": 6,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": -7,
+          "label": "Octave below"
+        },
+        {
+          "value": -6,
+          "label": "7th below"
+        },
+        {
+          "value": -5,
+          "label": "6th below"
+        },
+        {
+          "value": -4,
+          "label": "5th below"
+        },
+        {
+          "value": -3,
+          "label": "4th below"
+        },
+        {
+          "value": -2,
+          "label": "3rd below"
+        },
+        {
+          "value": -1,
+          "label": "2nd below"
+        },
+        {
+          "value": 0,
+          "label": "Unison"
+        },
+        {
+          "value": 1,
+          "label": "2nd above"
+        },
+        {
+          "value": 2,
+          "label": "3rd above"
+        },
+        {
+          "value": 3,
+          "label": "4th above"
+        },
+        {
+          "value": 4,
+          "label": "5th above"
+        },
+        {
+          "value": 5,
+          "label": "6th above"
+        },
+        {
+          "value": 6,
+          "label": "7th above"
+        },
+        {
+          "value": 7,
+          "label": "Octave above"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "symbol": "v2_level",
+      "name": "Voice 2 level",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 80,
+      "unit": "pc",
+      "comment": "Level of the voice, 100 % as loud as the guitar.",
+      "order": 7
+    },
+    {
+      "index": 13,
+      "symbol": "v2_pan",
+      "name": "Voice 2 pan",
+      "type": "control",
+      "direction": "in",
+      "min": -100,
+      "max": 100,
+      "default": 30,
+      "unit": "pc",
+      "comment": "Place of the voice between the left (−100 %) and the right (100 %) output, at equal power.",
+      "order": 14
+    },
+    {
+      "index": 14,
+      "symbol": "v2_detune",
+      "name": "Voice 2 detune",
+      "type": "control",
+      "direction": "in",
+      "min": -50,
+      "max": 50,
+      "default": 0,
+      "unit": "cent",
+      "comment": "Fine offset of the voice, cents: a few cents thicken it like a second player.",
+      "order": 15
+    },
+    {
+      "index": 15,
+      "symbol": "v2_delay",
+      "name": "Voice 2 delay",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 50,
+      "default": 0,
+      "unit": "ms",
+      "comment": "Extra delay of the voice, ms, crossfaded when changed: 10 to 30 ms sounds like another guitarist, and widens it.",
+      "order": 16
+    },
+    {
+      "index": 16,
+      "symbol": "dry",
+      "name": "Dry",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "unit": "pc",
+      "comment": "Level of the guitar itself, in the centre, never delayed.",
+      "order": 8
+    },
+    {
+      "index": 17,
+      "symbol": "glide",
+      "name": "Glide",
+      "type": "control",
+      "direction": "in",
+      "min": 1,
+      "max": 200,
+      "default": 6,
+      "unit": "ms",
+      "comment": "How a voice moves to its next interval when the note changes: two lags of this time in series. Short follows fast lines, long slides like a pedal steel.",
+      "order": 9,
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 18,
+      "symbol": "mode",
+      "name": "Mode",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null,
+      "comment": "Tight: the voices 6 ms behind the guitar. Quality: 14 ms, smoother harmonies below the note on the low strings. The guitar itself is never delayed.",
+      "order": 10,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": 0,
+          "label": "Tight"
+        },
+        {
+          "value": 1,
+          "label": "Quality"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "symbol": "enabled",
+      "name": "Enabled",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": null,
+      "properties": [
+        "integer",
+        "toggled"
+      ],
+      "designation": "enabled"
+    },
+    {
+      "index": 20,
+      "symbol": "note",
+      "name": "Note",
+      "type": "control",
+      "direction": "out"
+    },
+    {
+      "index": 21,
+      "symbol": "cents",
+      "name": "Cents",
+      "type": "control",
+      "direction": "out"
+    },
+    {
+      "index": 22,
+      "symbol": "tracking",
+      "name": "Tracking",
+      "type": "control",
+      "direction": "out"
+    },
+    {
+      "index": 23,
+      "symbol": "v1_shift",
+      "name": "Voice 1 shift",
+      "type": "control",
+      "direction": "out"
+    },
+    {
+      "index": 24,
+      "symbol": "v2_shift",
+      "name": "Voice 2 shift",
+      "type": "control",
+      "direction": "out"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fifths",
+      "values": {
+        "dry": 100,
+        "glide": 6,
+        "key": 9,
+        "mode": 0,
+        "scale": 1,
+        "v1_delay": 0,
+        "v1_detune": 0,
+        "v1_interval": 4,
+        "v1_level": 70,
+        "v1_pan": 0,
+        "v2_delay": 0,
+        "v2_detune": 0,
+        "v2_interval": 4,
+        "v2_level": 80,
+        "v2_pan": 30,
+        "voices": 1
+      }
+    },
+    {
+      "name": "Maiden Twin Leads",
+      "values": {
+        "dry": 100,
+        "glide": 6,
+        "key": 4,
+        "mode": 0,
+        "scale": 6,
+        "v1_delay": 14,
+        "v1_detune": 4,
+        "v1_interval": 2,
+        "v1_level": 100,
+        "v1_pan": 70,
+        "v2_delay": 0,
+        "v2_detune": 0,
+        "v2_interval": 4,
+        "v2_level": 80,
+        "v2_pan": 30,
+        "voices": 1
+      }
+    },
+    {
+      "name": "Octave + Fifth",
+      "values": {
+        "dry": 100,
+        "glide": 6,
+        "key": 0,
+        "mode": 0,
+        "scale": 10,
+        "v1_delay": 0,
+        "v1_detune": 0,
+        "v1_interval": 7,
+        "v1_level": 60,
+        "v1_pan": -30,
+        "v2_delay": 0,
+        "v2_detune": 0,
+        "v2_interval": 4,
+        "v2_level": 50,
+        "v2_pan": 30,
+        "voices": 2
+      }
+    },
+    {
+      "name": "Sixths Below",
+      "values": {
+        "dry": 100,
+        "glide": 6,
+        "key": 2,
+        "mode": 1,
+        "scale": 0,
+        "v1_delay": 0,
+        "v1_detune": 0,
+        "v1_interval": -5,
+        "v1_level": 85,
+        "v1_pan": 25,
+        "v2_delay": 0,
+        "v2_detune": 0,
+        "v2_interval": 4,
+        "v2_level": 80,
+        "v2_pan": 30,
+        "voices": 1
+      }
+    },
+    {
+      "name": "Thirds and Fifths",
+      "values": {
+        "dry": 100,
+        "glide": 6,
+        "key": 9,
+        "mode": 0,
+        "scale": 2,
+        "v1_delay": 9,
+        "v1_detune": 0,
+        "v1_interval": 2,
+        "v1_level": 80,
+        "v1_pan": -60,
+        "v2_delay": 17,
+        "v2_detune": 0,
+        "v2_interval": 4,
+        "v2_level": 80,
+        "v2_pan": 60,
+        "voices": 2
+      }
+    },
+    {
+      "name": "Thirds in G",
+      "values": {
+        "dry": 100,
+        "glide": 6,
+        "key": 7,
+        "mode": 0,
+        "scale": 0,
+        "v1_delay": 0,
+        "v1_detune": 0,
+        "v1_interval": 2,
+        "v1_level": 90,
+        "v1_pan": 0,
+        "v2_delay": 0,
+        "v2_detune": 0,
+        "v2_interval": 4,
+        "v2_level": 80,
+        "v2_pan": 30,
+        "voices": 1
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Diatonic harmonies in your key",
+    "view": "PitchView",
+    "knob_style": "Plain"
+  }
+}

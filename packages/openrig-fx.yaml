@@ -1,25 +1,25 @@
 id: openrig-fx
 name: OpenRig FX
-version: "0.3.0"
+version: "0.4.0"
 license: GPL-3.0-or-later
 homepage: https://openrig.eu/fx
 origin: upstream
 source:
-  url: https://github.com/Siryu6/openrig-fx/archive/refs/tags/v0.3.0.tar.gz
+  url: https://github.com/Siryu6/openrig-fx/archive/refs/tags/v0.4.0.tar.gz
   sha256: null
 # OpenRig's own plugins, from the project's release: one archive per
 # architecture, the .lv2 bundles under openrig-fx-<version>-<arch>/.
 # sha256 from the release's SHA256SUMS.
 artifacts:
   aarch64:
-    url: https://github.com/Siryu6/openrig-fx/releases/download/v0.3.0/openrig-fx-0.3.0-aarch64.tar.gz
-    sha256: 39293e78f8cf8c8880cc610a07ea0ed9f5e2f7d379fb39b5d7b1ac7f26036014
-    size: 3702121
+    url: https://github.com/Siryu6/openrig-fx/releases/download/v0.4.0/openrig-fx-0.4.0-aarch64.tar.gz
+    sha256: fdc6a984db74da421f57f10094776af8322d7c62113f112d82a5d6b5776896bb
+    size: 4635035
     format: tar.gz
-    root: openrig-fx-0.3.0-aarch64
+    root: openrig-fx-0.4.0-aarch64
   x86_64:
-    url: https://github.com/Siryu6/openrig-fx/releases/download/v0.3.0/openrig-fx-0.3.0-x86_64.tar.gz
-    sha256: fe39fdd66090d91fe2c974b23c37dcf0b1b212b076ff895fc0c730c1272e525e
-    size: 3945695
+    url: https://github.com/Siryu6/openrig-fx/releases/download/v0.4.0/openrig-fx-0.4.0-x86_64.tar.gz
+    sha256: 362e80e57164e4e09bc337d46cc6d65cc310dc9196c52ee6d480a300c32795df
+    size: 4941281
     format: tar.gz
-    root: openrig-fx-0.3.0-x86_64
+    root: openrig-fx-0.4.0-x86_64

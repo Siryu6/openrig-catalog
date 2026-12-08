@@ -1,0 +1,29 @@
+id: orfx-whammy
+package: openrig-fx
+uri: https://openrig.eu/plugins/whammy
+bundle: or-whammy.lv2
+name: OR Whammy
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Modulation
+subcategory: Pitch
+kind: pedal
+inspired_by: ''
+tags:
+- pitch
+- whammy
+- expression
+- detune
+- harmony
+summary: Pitch bends on an expression pedal, from a light detune to a dive bomb.
+description: 'Put it on an expression pedal and set where the heel and the toe land,
+  anywhere from two octaves down to two octaves up; glide smooths the moves. With
+  the mix below full you get harmonies against a phase-aligned dry, and the toe can
+  add a few cents of detune for a thick doubled sound. Tight mode keeps latency at
+  6 ms, Quality at 14 ms, both reported to the host.'
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later
