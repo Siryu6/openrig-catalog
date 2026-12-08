@@ -1,0 +1,29 @@
+id: orfx-harmonizer
+package: openrig-fx
+uri: https://openrig.eu/plugins/harmonizer
+bundle: or-harmonizer.lv2
+name: OR Harmonizer
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Modulation
+subcategory: Pitch
+kind: pedal
+inspired_by: ''
+tags:
+- harmony
+- pitch
+- twin-leads
+- stereo
+- diatonic
+summary: One or two harmony voices that stay in the key you pick.
+description: 'Pick a key and a scale (major, minor, the modes, pentatonics, or fixed
+  intervals) and each voice follows it, so a third stays a major or a minor third
+  as the scale wants. Two voices, an octave below to an octave above, each with its
+  own level, pan, detune and delay for wide twin leads. Your guitar is never delayed;
+  the voices take 6 ms in Tight mode or 14 ms in Quality.'
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

@@ -1,7 +1,7 @@
 {
   "uri": "https://openrig.eu/plugins/echo-stereo",
   "name": "OR Echo Stereo",
-  "version": "2.0",
+  "version": "2.1",
   "license": "http://spdx.org/licenses/GPL-3.0-or-later",
   "classes": [
     "DelayPlugin"

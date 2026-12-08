@@ -1,0 +1,331 @@
+{
+  "uri": "https://openrig.eu/plugins/rotary",
+  "name": "OR Rotary",
+  "version": "2.0",
+  "license": "http://spdx.org/licenses/GPL-3.0-or-later",
+  "classes": [
+    "ModulatorPlugin"
+  ],
+  "required_features": [
+    "http://lv2plug.in/ns/ext/urid#map"
+  ],
+  "audio": {
+    "inputs": 1,
+    "outputs": 2
+  },
+  "ports_hash": "330867a17edcd0717400f5b25ce7496a51dc8098b5ffbf747b26189e0f4b9060",
+  "ports": [
+    {
+      "index": 0,
+      "symbol": "in",
+      "name": "In",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 1,
+      "symbol": "out_l",
+      "name": "Out L",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 2,
+      "symbol": "out_r",
+      "name": "Out R",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 3,
+      "symbol": "fast",
+      "name": "Fast",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null,
+      "comment": "Off: chorale, the slow speed. On: tremolo, the fast speed. The rotors speed up and slow down with their own inertia, the horn in under a second, the drum in a few. Assign it to a latching footswitch.",
+      "order": 1,
+      "properties": [
+        "toggled"
+      ]
+    },
+    {
+      "index": 4,
+      "symbol": "brake",
+      "name": "Brake",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null,
+      "comment": "Stops both rotors, each with its inertia, as the brake of later cabinets: a still two-way speaker. Off, they spin up to the selected speed again.",
+      "order": 4,
+      "properties": [
+        "toggled"
+      ]
+    },
+    {
+      "index": 5,
+      "symbol": "drive",
+      "name": "Drive",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "unit": "pc",
+      "comment": "Breakup of the cabinet's tube amplifier before the crossover: 0 % is clean, low settings warm, high settings growl.",
+      "order": 2
+    },
+    {
+      "index": 6,
+      "symbol": "balance",
+      "name": "Horn/drum",
+      "type": "control",
+      "direction": "in",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "unit": "db",
+      "comment": "Level of the horn against the drum: positive brings the horn up and the drum down by half each.",
+      "order": 3
+    },
+    {
+      "index": 7,
+      "symbol": "spread",
+      "name": "Mic spread",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 180,
+      "default": 120,
+      "unit": "degree",
+      "comment": "Angle between the two horn microphones around the cabinet: 0° is mono, 180° puts them on both sides.",
+      "order": 6
+    },
+    {
+      "index": 8,
+      "symbol": "distance",
+      "name": "Mic distance",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "unit": "pc",
+      "comment": "From close miking (0 %, 45 cm from the rotors' axis), choppy and wide, to the room (100 %, 1.8 m), smoother.",
+      "order": 5
+    },
+    {
+      "index": 9,
+      "symbol": "cabinet",
+      "name": "Cabinet",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "unit": "pc",
+      "comment": "Reflections of the horn and the drum on the cabinet's walls, each with its own Doppler shift: 0 % is the rotors alone.",
+      "order": 7
+    },
+    {
+      "index": 10,
+      "symbol": "slow_rate",
+      "name": "Slow speed",
+      "type": "control",
+      "direction": "in",
+      "min": 0.3,
+      "max": 2,
+      "default": 0.8,
+      "unit": "hz",
+      "comment": "Horn turns per second in chorale (0.8 Hz, 48 rpm, as measured on a 122); the drum turns at 83 % of it.",
+      "order": 8,
+      "role": "lfoRate",
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 11,
+      "symbol": "fast_rate",
+      "name": "Fast speed",
+      "type": "control",
+      "direction": "in",
+      "min": 4,
+      "max": 9,
+      "default": 6.67,
+      "unit": "hz",
+      "comment": "Horn turns per second in tremolo (6.67 Hz, 400 rpm, as measured on a 122); the drum turns at 85.5 % of it.",
+      "order": 9,
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 12,
+      "symbol": "inertia",
+      "name": "Inertia",
+      "type": "control",
+      "direction": "in",
+      "min": 25,
+      "max": 400,
+      "default": 100,
+      "unit": "pc",
+      "comment": "Scales the time the rotors take to change speed: 100 % is a horn's 0.22 s up and 0.33 s down and a drum's 2.7 s up and 1.5 s down; about 70 % matches a measured 122XB, about 150 % the model of Herrera, Hanson and Abel.",
+      "order": 10,
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 13,
+      "symbol": "output",
+      "name": "Output",
+      "type": "control",
+      "direction": "in",
+      "min": -12,
+      "max": 6,
+      "default": 0,
+      "unit": "db",
+      "order": 11,
+      "role": "outputGain"
+    },
+    {
+      "index": 14,
+      "symbol": "enabled",
+      "name": "Enabled",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": null,
+      "properties": [
+        "integer",
+        "toggled"
+      ],
+      "designation": "enabled"
+    },
+    {
+      "index": 15,
+      "symbol": "lfo_phase",
+      "name": "Horn angle",
+      "type": "control",
+      "direction": "out"
+    },
+    {
+      "index": 16,
+      "symbol": "horn_speed",
+      "name": "Horn speed",
+      "type": "control",
+      "direction": "out"
+    },
+    {
+      "index": 17,
+      "symbol": "drum_speed",
+      "name": "Drum speed",
+      "type": "control",
+      "direction": "out"
+    },
+    {
+      "index": 18,
+      "symbol": "cycle",
+      "name": "Horn cycle",
+      "type": "AtomPort",
+      "direction": "out"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brake",
+      "values": {
+        "balance": 0,
+        "brake": 1,
+        "cabinet": 50,
+        "distance": 20,
+        "drive": 20,
+        "fast": 0,
+        "fast_rate": 6.67,
+        "inertia": 100,
+        "output": 0,
+        "slow_rate": 0.8,
+        "spread": 120
+      }
+    },
+    {
+      "name": "Driven",
+      "values": {
+        "balance": -2,
+        "brake": 0,
+        "cabinet": 50,
+        "distance": 10,
+        "drive": 75,
+        "fast": 1,
+        "fast_rate": 6.67,
+        "inertia": 100,
+        "output": 0,
+        "slow_rate": 0.8,
+        "spread": 120
+      }
+    },
+    {
+      "name": "Fast Whirl",
+      "values": {
+        "balance": 0,
+        "brake": 0,
+        "cabinet": 60,
+        "distance": 15,
+        "drive": 15,
+        "fast": 1,
+        "fast_rate": 6.67,
+        "inertia": 100,
+        "output": 0,
+        "slow_rate": 0.8,
+        "spread": 150
+      }
+    },
+    {
+      "name": "Guitar Subtle",
+      "values": {
+        "balance": 3,
+        "brake": 0,
+        "cabinet": 40,
+        "distance": 45,
+        "drive": 0,
+        "fast": 0,
+        "fast_rate": 6.67,
+        "inertia": 100,
+        "output": 0,
+        "slow_rate": 0.6,
+        "spread": 90
+      }
+    },
+    {
+      "name": "Organ Classic",
+      "values": {
+        "balance": 0,
+        "brake": 0,
+        "cabinet": 60,
+        "distance": 20,
+        "drive": 25,
+        "fast": 0,
+        "fast_rate": 6.67,
+        "inertia": 100,
+        "output": 0,
+        "slow_rate": 0.8,
+        "spread": 120
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Spinning horn and drum, chorale to tremolo",
+    "view": "LfoView",
+    "knob_style": "Plain"
+  }
+}

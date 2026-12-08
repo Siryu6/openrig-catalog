@@ -1,0 +1,29 @@
+id: orfx-freeze
+package: openrig-fx
+uri: https://openrig.eu/plugins/freeze
+bundle: or-freeze.lv2
+name: OR Freeze
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Reverb
+subcategory: Ambience
+kind: pedal
+inspired_by: ''
+tags:
+- freeze
+- sustainer
+- drone
+- pad
+- footswitch
+summary: Hold the chord you just played and solo over it.
+description: 'Step on Freeze and the note or chord you played just before turns into
+  an endless pad, with no loop and no seam. Momentary for a sustainer, or latched,
+  where each press stacks a new layer (up to eight) and older ones fade a little.
+  Attack and release set how it comes and goes, texture takes it from still to
+  shimmering, and it adds no latency.'
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

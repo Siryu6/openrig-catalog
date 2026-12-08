@@ -1,0 +1,247 @@
+{
+  "uri": "https://openrig.eu/plugins/octaver",
+  "name": "OR Octaver",
+  "version": "2.0",
+  "license": "http://spdx.org/licenses/GPL-3.0-or-later",
+  "classes": [
+    "PitchPlugin"
+  ],
+  "required_features": [],
+  "audio": {
+    "inputs": 1,
+    "outputs": 1
+  },
+  "ports_hash": "32f157871116eab560018e1b1cabd21fc57952626f5abd220cd4ec75d9b697bf",
+  "ports": [
+    {
+      "index": 0,
+      "symbol": "in",
+      "name": "In",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 1,
+      "symbol": "out",
+      "name": "Out",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 2,
+      "symbol": "mode",
+      "name": "Mode",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null,
+      "comment": "Analog: the sub-octaves of the classic analog octave pedals, flip-flops dividing the tracked fundamental: fat and immediate (no latency), for single notes; chords make it glitch, as on the originals. Poly: the octaves pitch-shifted from the guitar's own waveform, chords included, at 6 ms of latency (the direct signal is delayed alike).",
+      "order": 1,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": 0,
+          "label": "Analog"
+        },
+        {
+          "value": 1,
+          "label": "Poly"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "symbol": "direct",
+      "name": "Direct",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "unit": "pc",
+      "comment": "Level of the guitar itself.",
+      "order": 2
+    },
+    {
+      "index": 4,
+      "symbol": "sub1",
+      "name": "Oct -1",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "unit": "pc",
+      "comment": "Level of the octave below.",
+      "order": 3
+    },
+    {
+      "index": 5,
+      "symbol": "sub2",
+      "name": "Oct -2",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "unit": "pc",
+      "comment": "Level of two octaves below.",
+      "order": 4
+    },
+    {
+      "index": 6,
+      "symbol": "up",
+      "name": "Oct +1",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "unit": "pc",
+      "comment": "Level of the octave above. Analog: the tracked fundamental full-wave rectified, the ringing octave-up of fuzz pedals. Poly: a clean octave above.",
+      "order": 5
+    },
+    {
+      "index": 7,
+      "symbol": "tone",
+      "name": "Tone",
+      "type": "control",
+      "direction": "in",
+      "min": 300,
+      "max": 8000,
+      "default": 2000,
+      "unit": "hz",
+      "comment": "Low pass on the octaves (not on the direct signal): low for a round synth-like sub, high for more edge.",
+      "order": 6,
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 8,
+      "symbol": "enabled",
+      "name": "Enabled",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": null,
+      "properties": [
+        "integer",
+        "toggled"
+      ],
+      "designation": "enabled"
+    },
+    {
+      "index": 9,
+      "symbol": "latency",
+      "name": "Latency",
+      "type": "control",
+      "direction": "out"
+    },
+    {
+      "index": 10,
+      "symbol": "note",
+      "name": "Note",
+      "type": "control",
+      "direction": "out"
+    },
+    {
+      "index": 11,
+      "symbol": "tracking",
+      "name": "Tracking",
+      "type": "control",
+      "direction": "out"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Classic Sub",
+      "values": {
+        "direct": 100,
+        "mode": 0,
+        "sub1": 70,
+        "sub2": 0,
+        "tone": 1500,
+        "up": 0
+      }
+    },
+    {
+      "name": "Fat Bottom",
+      "values": {
+        "direct": 80,
+        "mode": 0,
+        "sub1": 80,
+        "sub2": 50,
+        "tone": 900,
+        "up": 0
+      }
+    },
+    {
+      "name": "Organ",
+      "values": {
+        "direct": 80,
+        "mode": 1,
+        "sub1": 60,
+        "sub2": 25,
+        "tone": 5000,
+        "up": 45
+      }
+    },
+    {
+      "name": "Poly Sub",
+      "values": {
+        "direct": 100,
+        "mode": 1,
+        "sub1": 75,
+        "sub2": 0,
+        "tone": 2500,
+        "up": 0
+      }
+    },
+    {
+      "name": "Ring Up",
+      "values": {
+        "direct": 70,
+        "mode": 0,
+        "sub1": 0,
+        "sub2": 0,
+        "tone": 5000,
+        "up": 80
+      }
+    },
+    {
+      "name": "Synth Bass",
+      "values": {
+        "direct": 0,
+        "mode": 0,
+        "sub1": 100,
+        "sub2": 40,
+        "tone": 700,
+        "up": 0
+      }
+    },
+    {
+      "name": "Twelve String",
+      "values": {
+        "direct": 100,
+        "mode": 1,
+        "sub1": 0,
+        "sub2": 0,
+        "tone": 8000,
+        "up": 45
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Analog sub-octaves and polyphonic octaves",
+    "knob_style": "Plain"
+  }
+}

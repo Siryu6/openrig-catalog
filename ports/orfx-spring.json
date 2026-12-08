@@ -1,7 +1,7 @@
 {
   "uri": "https://openrig.eu/plugins/spring",
   "name": "OR Spring",
-  "version": "2.0",
+  "version": "2.1",
   "license": "http://spdx.org/licenses/GPL-3.0-or-later",
   "classes": [
     "ReverbPlugin"

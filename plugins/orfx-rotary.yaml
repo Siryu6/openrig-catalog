@@ -1,0 +1,29 @@
+id: orfx-rotary
+package: openrig-fx
+uri: https://openrig.eu/plugins/rotary
+bundle: or-rotary.lv2
+name: OR Rotary
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Modulation
+subcategory: Rotary
+kind: pedal
+inspired_by: ''
+tags:
+- rotary
+- leslie
+- organ
+- stereo
+- doppler
+summary: A rotating speaker, horn and drum, with the ramp between slow and fast.
+description: 'A spinning horn and a spinning drum split at 800 Hz, each heard through
+  two microphones, so you get the Doppler wobble and the swirl in stereo. Flip Fast
+  on a footswitch and listen to the rotors catch up with their own inertia, or hit
+  Brake to stop them. Drive adds the breakup of the cabinet''s tube amp; mic distance,
+  spread and the cabinet reflections set the room.'
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later

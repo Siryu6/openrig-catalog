@@ -1,0 +1,308 @@
+{
+  "uri": "https://openrig.eu/plugins/whammy",
+  "name": "OR Whammy",
+  "version": "2.0",
+  "license": "http://spdx.org/licenses/GPL-3.0-or-later",
+  "classes": [
+    "PitchPlugin"
+  ],
+  "required_features": [],
+  "audio": {
+    "inputs": 1,
+    "outputs": 1
+  },
+  "ports_hash": "ecacc1a75350ad691263513e66b618c65ee775981fc4843dac3d6a64c835d2e8",
+  "ports": [
+    {
+      "index": 0,
+      "symbol": "in",
+      "name": "In",
+      "type": "audio",
+      "direction": "in"
+    },
+    {
+      "index": 1,
+      "symbol": "out",
+      "name": "Out",
+      "type": "audio",
+      "direction": "out"
+    },
+    {
+      "index": 2,
+      "symbol": "pedal",
+      "name": "Pedal",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "unit": "pc",
+      "comment": "Pedal position, 0 % heel down to 100 % toe down: the control an expression pedal drives. The pitch bends from the heel interval to the toe interval in equal semitones along the travel, through the glide.",
+      "order": 1,
+      "role": "pedalPosition"
+    },
+    {
+      "index": 3,
+      "symbol": "toe",
+      "name": "Toe",
+      "type": "control",
+      "direction": "in",
+      "min": -24,
+      "max": 24,
+      "default": 12,
+      "unit": "semitone12TET",
+      "comment": "Interval with the pedal toe down, semitones: +12 an octave up, +24 two (two shifters in series, twice the latency), +7 a fifth, −12 an octave down, −24 for a dive bomb.",
+      "order": 2,
+      "role": "pitchShift",
+      "properties": [
+        "integer"
+      ]
+    },
+    {
+      "index": 4,
+      "symbol": "heel",
+      "name": "Heel",
+      "type": "control",
+      "direction": "in",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "unit": "semitone12TET",
+      "comment": "Interval with the pedal heel down, semitones: 0 for a bend from the note itself, or a harmony interval to sweep from (+3 to a toe at +4: minor to major third).",
+      "order": 3,
+      "properties": [
+        "integer"
+      ]
+    },
+    {
+      "index": 5,
+      "symbol": "detune",
+      "name": "Detune",
+      "type": "control",
+      "direction": "in",
+      "min": -50,
+      "max": 50,
+      "default": 0,
+      "unit": "cent",
+      "comment": "Fine offset added at the toe, cents. With heel and toe at 0 and the mix at 50 %, the pedal sweeps from unison into a chorus-like doubling.",
+      "order": 5
+    },
+    {
+      "index": 6,
+      "symbol": "glide",
+      "name": "Glide",
+      "type": "control",
+      "direction": "in",
+      "min": 5,
+      "max": 1000,
+      "default": 40,
+      "unit": "ms",
+      "comment": "How the pitch follows the pedal: two lags of this time constant in series, so a step of the pedal (a footswitch, a MIDI jump) becomes a smooth S-curve bend. Short for a tight whammy, long for slow dives.",
+      "order": 6,
+      "properties": [
+        "logarithmic"
+      ]
+    },
+    {
+      "index": 7,
+      "symbol": "mix",
+      "name": "Mix",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "unit": "pc",
+      "comment": "100 %: the bent pitch alone, the whammy sound. Lower blends the guitar back in, delayed alike to stay in phase: 50 % for harmonies and detune.",
+      "order": 4,
+      "role": "mix"
+    },
+    {
+      "index": 8,
+      "symbol": "mode",
+      "name": "Mode",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "unit": null,
+      "comment": "Tight: 6 ms of latency. Quality: 14 ms, cleaner octaves down on the low strings. Past an octave up the two shifters in series double it. Reported to the host.",
+      "order": 7,
+      "properties": [
+        "enumeration",
+        "integer"
+      ],
+      "scale_points": [
+        {
+          "value": 0,
+          "label": "Tight"
+        },
+        {
+          "value": 1,
+          "label": "Quality"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "symbol": "enabled",
+      "name": "Enabled",
+      "type": "control",
+      "direction": "in",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "unit": null,
+      "properties": [
+        "integer",
+        "toggled"
+      ],
+      "designation": "enabled"
+    },
+    {
+      "index": 10,
+      "symbol": "latency",
+      "name": "Latency",
+      "type": "control",
+      "direction": "out"
+    },
+    {
+      "index": 11,
+      "symbol": "bend",
+      "name": "Bend",
+      "type": "control",
+      "direction": "out"
+    },
+    {
+      "index": 12,
+      "symbol": "note",
+      "name": "Note",
+      "type": "control",
+      "direction": "out"
+    },
+    {
+      "index": 13,
+      "symbol": "tracking",
+      "name": "Tracking",
+      "type": "control",
+      "direction": "out"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Deep Detune",
+      "values": {
+        "detune": 25,
+        "glide": 40,
+        "heel": 0,
+        "mix": 50,
+        "mode": 0,
+        "pedal": 0,
+        "toe": 0
+      }
+    },
+    {
+      "name": "Dive Bomb",
+      "values": {
+        "detune": 0,
+        "glide": 150,
+        "heel": 0,
+        "mix": 100,
+        "mode": 1,
+        "pedal": 0,
+        "toe": -24
+      }
+    },
+    {
+      "name": "Fifth Up",
+      "values": {
+        "detune": 0,
+        "glide": 40,
+        "heel": 0,
+        "mix": 100,
+        "mode": 0,
+        "pedal": 0,
+        "toe": 7
+      }
+    },
+    {
+      "name": "Harmony Third",
+      "values": {
+        "detune": 0,
+        "glide": 40,
+        "heel": 3,
+        "mix": 50,
+        "mode": 0,
+        "pedal": 0,
+        "toe": 4
+      }
+    },
+    {
+      "name": "Octave Down",
+      "values": {
+        "detune": 0,
+        "glide": 40,
+        "heel": 0,
+        "mix": 100,
+        "mode": 1,
+        "pedal": 0,
+        "toe": -12
+      }
+    },
+    {
+      "name": "Octave Up",
+      "values": {
+        "detune": 0,
+        "glide": 40,
+        "heel": 0,
+        "mix": 100,
+        "mode": 0,
+        "pedal": 0,
+        "toe": 12
+      }
+    },
+    {
+      "name": "Octaves Down Up",
+      "values": {
+        "detune": 0,
+        "glide": 40,
+        "heel": -12,
+        "mix": 50,
+        "mode": 0,
+        "pedal": 0,
+        "toe": 12
+      }
+    },
+    {
+      "name": "Shallow Detune",
+      "values": {
+        "detune": 8,
+        "glide": 40,
+        "heel": 0,
+        "mix": 50,
+        "mode": 0,
+        "pedal": 0,
+        "toe": 0
+      }
+    },
+    {
+      "name": "Two Octaves Up",
+      "values": {
+        "detune": 0,
+        "glide": 40,
+        "heel": 0,
+        "mix": 100,
+        "mode": 0,
+        "pedal": 0,
+        "toe": 24
+      }
+    }
+  ],
+  "openrig": {
+    "family": "Basic",
+    "tagline": "Expression-pedal pitch bends and harmonies",
+    "view": "PitchView",
+    "knob_style": "Plain"
+  }
+}

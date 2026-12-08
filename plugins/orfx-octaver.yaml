@@ -1,0 +1,28 @@
+id: orfx-octaver
+package: openrig-fx
+uri: https://openrig.eu/plugins/octaver
+bundle: or-octaver.lv2
+name: OR Octaver
+author: OpenRig FX contributors
+license: GPL-3.0-or-later
+family: Modulation
+subcategory: Pitch
+kind: pedal
+inspired_by: ''
+tags:
+- octave
+- sub-octave
+- polyphonic
+- analog
+summary: Octaves below and above, analog-style or polyphonic for chords.
+description: 'Analog mode divides the note you play by two and four like the old
+  flip-flop octave pedals: no latency, gated with the note, best on single lines.
+  Poly mode shifts the whole signal, so chords come through too, for 6 ms of latency
+  reported to the host. Mix the direct sound with one and two octaves down and one
+  up, and darken the octaves with the tone knob.'
+picture:
+  file: openrig-icon.png
+  source: >-
+    https://github.com/Siryu6/OpenRig/blob/f0fb1639d5424825a673a7d1a630104eaf7cbf76/brand/png/icon-dark-512.png
+  credit: OpenRig
+  license: GPL-3.0-or-later
